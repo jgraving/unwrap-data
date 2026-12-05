@@ -2,6 +2,7 @@
   "extra": {
     "chains": 4,
     "draws": 1000,
+    "formula": "Heading ~ PostStimulus + (1 + PostStimulus | Track) | kappa ~ PostStimulus + (1 | Track)",
     "model": "zebra_group M0 Period",
     "n_obs": 6072,
     "seed": 42,
@@ -66,5 +67,5 @@
     "kappa_Intercept",
     "kappa_PostStimulus"
   ],
-  "sha256": "9bc68af7ae881c13f23b5e5bcff15e0d0596b1fc6e68f1af7a7f984e1135ce4b"
+  "sha256": "4d2fe539ba1a180e5050ab5854e21c4e476532aff97e7d9dc807512dc0ae9f99"
 }
