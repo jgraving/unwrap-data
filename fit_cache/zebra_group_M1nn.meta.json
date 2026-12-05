@@ -1,0 +1,49 @@
+{
+  "extra": {
+    "chains": 4,
+    "draws": 1000,
+    "model": "zebra_group M1 Nearest neighbor",
+    "n_obs": 6072,
+    "seed": 42,
+    "target_accept": 0.8,
+    "tune": 2000
+  },
+  "n_posterior_vars": 6,
+  "posterior_shapes": {
+    "1|Track": [
+      4,
+      1000,
+      18
+    ],
+    "1|Track_kappa": [
+      4,
+      1000
+    ],
+    "Intercept": [
+      4,
+      1000
+    ],
+    "kappa_1|Track": [
+      4,
+      1000,
+      18
+    ],
+    "kappa_1|Track_sigma": [
+      4,
+      1000
+    ],
+    "kappa_Intercept": [
+      4,
+      1000
+    ]
+  },
+  "posterior_vars": [
+    "1|Track",
+    "1|Track_kappa",
+    "Intercept",
+    "kappa_1|Track",
+    "kappa_1|Track_sigma",
+    "kappa_Intercept"
+  ],
+  "sha256": "78f150332b8f04fa58fa5dd21beddc4b454f5fae361e0b01233357dcc42ebfbd"
+}
