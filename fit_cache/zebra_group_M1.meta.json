@@ -2,14 +2,14 @@
   "extra": {
     "chains": 4,
     "draws": 1000,
-    "formula": "RelHeading ~ PostStimulus + (1 | Track) | kappa ~ PostStimulus + (1 | Track)",
-    "model": "zebra_group M1 Group",
+    "formula": "Heading ~ offset(GroupHeading) + Approach + (1 | Track) | kappa ~ Approach + AlignmentZ + (1 | Track)",
+    "model": "zebra_group Approach + group",
     "n_obs": 6072,
     "seed": 42,
     "target_accept": 0.8,
     "tune": 2000
   },
-  "n_posterior_vars": 8,
+  "n_posterior_vars": 9,
   "posterior_shapes": {
     "1|Track": [
       4,
@@ -20,11 +20,11 @@
       4,
       1000
     ],
-    "Intercept": [
+    "Approach": [
       4,
       1000
     ],
-    "PostStimulus": [
+    "Intercept": [
       4,
       1000
     ],
@@ -37,11 +37,15 @@
       4,
       1000
     ],
-    "kappa_Intercept": [
+    "kappa_AlignmentZ": [
       4,
       1000
     ],
-    "kappa_PostStimulus": [
+    "kappa_Approach": [
+      4,
+      1000
+    ],
+    "kappa_Intercept": [
       4,
       1000
     ]
@@ -49,12 +53,13 @@
   "posterior_vars": [
     "1|Track",
     "1|Track_kappa",
+    "Approach",
     "Intercept",
-    "PostStimulus",
     "kappa_1|Track",
     "kappa_1|Track_sigma",
-    "kappa_Intercept",
-    "kappa_PostStimulus"
+    "kappa_AlignmentZ",
+    "kappa_Approach",
+    "kappa_Intercept"
   ],
-  "sha256": "9747f5d315562c17de568ceee127af563e7b7a2a13cec61cf4023b7be6a92452"
+  "sha256": "dd4d3a689cdb864497df0b4391ac1da0fb4f38452fc4a2846d37bdf818ac487e"
 }
