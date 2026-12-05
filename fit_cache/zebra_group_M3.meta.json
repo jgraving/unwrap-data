@@ -2,13 +2,14 @@
   "extra": {
     "chains": 4,
     "draws": 1000,
-    "model": "zebra_group M3 + alignment",
+    "formula": "RelHeading ~ PostStimulus + (1 | Track) | kappa ~ PostStimulus * AlignmentZ + (1 | Track)",
+    "model": "zebra_group M3 Period x alignment",
     "n_obs": 6072,
     "seed": 42,
     "target_accept": 0.8,
     "tune": 2000
   },
-  "n_posterior_vars": 9,
+  "n_posterior_vars": 10,
   "posterior_shapes": {
     "1|Track": [
       4,
@@ -47,6 +48,10 @@
     "kappa_PostStimulus": [
       4,
       1000
+    ],
+    "kappa_PostStimulus:AlignmentZ": [
+      4,
+      1000
     ]
   },
   "posterior_vars": [
@@ -58,7 +63,8 @@
     "kappa_1|Track_sigma",
     "kappa_AlignmentZ",
     "kappa_Intercept",
-    "kappa_PostStimulus"
+    "kappa_PostStimulus",
+    "kappa_PostStimulus:AlignmentZ"
   ],
-  "sha256": "81d52e3791fdb595c44ea14b9e0c04af9047b7ee2594d00d574184206ae1e601"
+  "sha256": "c4d1aeb79da01bc0fba03dc276df590a63cfe25ab4636758f9837ea56c63fbc0"
 }
