@@ -18,12 +18,12 @@
     "kappa_1|animal_id": [
       4,
       1000,
-      440
+      444
     ],
     "kappa_1|animal_id_offset": [
       4,
       1000,
-      440
+      444
     ],
     "kappa_1|animal_id_sigma": [
       4,
@@ -71,5 +71,5 @@
     "t_density:t_order",
     "t_order"
   ],
-  "sha256": "af8df700a42354c59fa673e8635d25e4c11f038f404cdb9513aaf5b853176498"
+  "sha256": "fcea4676fe2f1005b86835bad304e708bc157e9d679da43b26ee039e7ede3d5a"
 }
