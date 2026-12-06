@@ -74,6 +74,17 @@ Pre-approach vs post-approach predator-escape bearings (the input to
   the row number in the original CSV; needed to reassemble the exact
   original ordering). Split losslessly from `zebra_bearings.csv`; the files
   reassemble to exactly the original 3,897,536 rows.
+
+  Note on `pre_scare`: in the raw files this flag flips at frame **53,903 for
+  every observation**, which is `observation053`'s scare frame; the converter
+  in the original `zebra_bearings.ipynb` looked up
+  `scares[scares.observation == 'observation053']['scare_frame'][0]` inside
+  the per-observation loop, so one row was used for all. The correct
+  per-observation frames are in `scare_frames.csv` (066: 61,459; 074: 69,710;
+  083: 75,405; 088: 72,703); analyses should take the cutoff from there per
+  observation. `zebra_bearings.csv` carries the same flag, and
+  `zebra_bearings_blocks.parquet`'s `PostStimulus` inherited the mistake
+  (088 blocks split at 53,903, not 72,703). The raw files are kept as-is.
 - `zebra_bearings/postures/observation088-{0..17}.parquet` — posture keypoint
   positions for the 18 animals of flight `observation088`, the input to the
   map panels of `unwrap/notebooks/zebra_escape.ipynb` (its "Map the escape
@@ -85,6 +96,20 @@ Pre-approach vs post-approach predator-escape bearings (the input to
   `tools/prepare_zebra_map_data.py` in the `unwrap` repo. Keypoint 0 is the
   animal centre (its trajectory); keypoints 8 (rump) and 3 (shoulder) are the
   body axis whose bearings are already in `raw/`.
+- `zebra_bearings/postures/observation066-{0..22}.parquet`,
+  `observation074-{0..11}.parquet`, `observation083-{0..69}.parquet` — the
+  same wide-parquet posture split for three more flights: 066
+  `(23, 81083, 10, 2)` — 18 Grevy's + 5 impala tracks, 108.5 MB; 074
+  `(12, 88689, 10, 2)` — 12 Grevy's, 148.5 MB; 083 `(70, 85050, 10, 2)` —
+  11 Grevy's + 59 impala tracks, 113.4 MB (total 0.37 GB, largest file
+  14.1 MB). All tracks in each npy are kept, impala included; the species of
+  every track index is in `spp_ids.csv`. Track order matches `spp_ids.csv`
+  and `raw/`: `observationXXX-i` is npy index `i`, and the rump-to-shoulder
+  bearing recomputed from the keypoints matches `raw/`'s `compass_bearing`
+  (median difference ≤ 0.15°). Produced by
+  `tools/prepare_zebra_map_data.py::npy_to_parquets` and verified
+  lossless element-for-element against the npy (`equal_nan`), exactly as for
+  088.
 - `zebra_bearings/mosaic/manifest.json` + `tile_{000..007}.png` — a
   native-resolution (0.02707 m/px), lossless RGBA crop of the aerial
   orthomosaic `riverside4_5_11_merge_transparent_mosaic_group1.tif`
