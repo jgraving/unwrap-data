@@ -1,0 +1,83 @@
+{
+  "data_sha256": "b2cd6b3a84d20a5411af42b709d71ffc94c58e7d4cf5d5e3340103edb3007b30",
+  "extra": {
+    "chains": 4,
+    "draws": 2000,
+    "formula": "Heading ~ offset(GroupHeading) + Observation + Approach + (1 | Track) | kappa ~ Observation + Approach + SpeedZ + AlignmentZ + (1 | Track)",
+    "model": "zebra_pooled_logk + alignment",
+    "n_obs": 15629,
+    "seed": 42,
+    "target_accept": 0.8,
+    "tune": 2000
+  },
+  "n_posterior_vars": 12,
+  "posterior_shapes": {
+    "1|Track": [
+      4,
+      2000,
+      59
+    ],
+    "1|Track_kappa": [
+      4,
+      2000
+    ],
+    "Approach": [
+      4,
+      2000
+    ],
+    "Intercept": [
+      4,
+      2000
+    ],
+    "Observation": [
+      4,
+      2000,
+      3
+    ],
+    "kappa_1|Track": [
+      4,
+      2000,
+      59
+    ],
+    "kappa_1|Track_sigma": [
+      4,
+      2000
+    ],
+    "kappa_AlignmentZ": [
+      4,
+      2000
+    ],
+    "kappa_Approach": [
+      4,
+      2000
+    ],
+    "kappa_Intercept": [
+      4,
+      2000
+    ],
+    "kappa_Observation": [
+      4,
+      2000,
+      3
+    ],
+    "kappa_SpeedZ": [
+      4,
+      2000
+    ]
+  },
+  "posterior_vars": [
+    "1|Track",
+    "1|Track_kappa",
+    "Approach",
+    "Intercept",
+    "Observation",
+    "kappa_1|Track",
+    "kappa_1|Track_sigma",
+    "kappa_AlignmentZ",
+    "kappa_Approach",
+    "kappa_Intercept",
+    "kappa_Observation",
+    "kappa_SpeedZ"
+  ],
+  "sha256": "2f0291228a2958776bba3ab60937a12e62fe9932bfbf9d31105e794583a780fc"
+}
