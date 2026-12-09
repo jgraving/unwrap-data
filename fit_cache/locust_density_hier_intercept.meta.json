@@ -1,0 +1,46 @@
+{
+  "data_sha256": "80445e426be0b151fe06bf798b7cd77bdf2f2a1e82a4c92ff59cb2d0b17c3aa1",
+  "extra": {
+    "adaptation": "low_rank",
+    "chains": 4,
+    "draws": 1000,
+    "model": "locust_density_hier (1)",
+    "sampler": "nutpie",
+    "seed": 123,
+    "target_accept": 0.9,
+    "tune": 2000
+  },
+  "n_posterior_vars": 5,
+  "posterior_shapes": {
+    "Intercept": [
+      4,
+      1000
+    ],
+    "kappa_1|animal_id": [
+      4,
+      1000,
+      444
+    ],
+    "kappa_1|animal_id_offset": [
+      4,
+      1000,
+      444
+    ],
+    "kappa_1|animal_id_sigma": [
+      4,
+      1000
+    ],
+    "kappa_Intercept": [
+      4,
+      1000
+    ]
+  },
+  "posterior_vars": [
+    "Intercept",
+    "kappa_1|animal_id",
+    "kappa_1|animal_id_offset",
+    "kappa_1|animal_id_sigma",
+    "kappa_Intercept"
+  ],
+  "sha256": "e4bed92b70b7a8cfd72151f80821935ad45ab17f4eb3942238bfcfeb58fe4f36"
+}
