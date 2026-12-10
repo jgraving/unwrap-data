@@ -21,6 +21,18 @@ computed by refitting the hierarchical von Mises model in
 - Held-out score: log p(y_i | y_-i), where the held-out animal's kappa offset
   is integrated over N(0, sigma^2) by 60-node Gauss-Hermite quadrature. The
   log-mean-exp is then taken over the 4000 posterior draws.
+
+**Quadrature caveat.** 60-node Gauss-Hermite spread over the prior is not
+converged for animals with many headings, whose likelihood in the offset is
+much narrower than N(0, sigma^2). `unwrap.inference.loo_group_marginal` and
+the R `loo_group_marginal` now default to adaptive quadrature (a sinh-mapped
+trapezoid rule around each draw's and animal's mode, accurate to about 1e-4
+per draw). On the full-data PSIS LOIO of the same five specifications, the
+switch moves the ELPD by +2.9 (Density × Order) to +11.5 (Intercept-only),
+so the two specifications without order gain about 8 to 9 relative to
+Density × Order. These exact scores carry a bias of the same kind. The fold
+posteriors were not kept, so they cannot be rescored without refitting the
+folds. They are not used by the notebook, the figure or the paper.
 - Code: `scratch/rust_loio/` on branch `scratch/rust-loio-bench` of `jgraving/unwrap`.
 
 Columns: `animal` (model index), `animal_id`, `fname`, `density`, `order`,
