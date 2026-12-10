@@ -1,0 +1,166 @@
+{
+  "data_sha256": "3a42a3998bca232422df69e58ea985d83cff665d83c18677ae31f74eaaf44e77",
+  "extra": {
+    "chains": 4,
+    "draws": 2000,
+    "formula": "Heading ~ offset(GroupHeading) + Approach + (1 | Track) | kappa ~ Approach * (SpeedSq + SpeedZ + NeighborSpeedZ + DistanceZ + AlignmentZ) + (1 + Approach + SpeedZ + NeighborSpeedZ + DistanceZ + AlignmentZ | Track)",
+    "model": "zebra_masked5m + neighbor alignment",
+    "n_obs": 5862,
+    "seed": 42,
+    "target_accept": 0.95,
+    "tune": 2000
+  },
+  "n_posterior_vars": 28,
+  "posterior_shapes": {
+    "1|Track": [
+      4,
+      2000,
+      59
+    ],
+    "1|Track_kappa": [
+      4,
+      2000
+    ],
+    "Approach": [
+      4,
+      2000
+    ],
+    "Intercept": [
+      4,
+      2000
+    ],
+    "kappa_1|Track": [
+      4,
+      2000,
+      59
+    ],
+    "kappa_1|Track_sigma": [
+      4,
+      2000
+    ],
+    "kappa_AlignmentZ": [
+      4,
+      2000
+    ],
+    "kappa_AlignmentZ|Track": [
+      4,
+      2000,
+      59
+    ],
+    "kappa_AlignmentZ|Track_sigma": [
+      4,
+      2000
+    ],
+    "kappa_Approach": [
+      4,
+      2000
+    ],
+    "kappa_Approach:AlignmentZ": [
+      4,
+      2000
+    ],
+    "kappa_Approach:DistanceZ": [
+      4,
+      2000
+    ],
+    "kappa_Approach:NeighborSpeedZ": [
+      4,
+      2000
+    ],
+    "kappa_Approach:SpeedSq": [
+      4,
+      2000
+    ],
+    "kappa_Approach:SpeedZ": [
+      4,
+      2000
+    ],
+    "kappa_Approach|Track": [
+      4,
+      2000,
+      59
+    ],
+    "kappa_Approach|Track_sigma": [
+      4,
+      2000
+    ],
+    "kappa_DistanceZ": [
+      4,
+      2000
+    ],
+    "kappa_DistanceZ|Track": [
+      4,
+      2000,
+      59
+    ],
+    "kappa_DistanceZ|Track_sigma": [
+      4,
+      2000
+    ],
+    "kappa_Intercept": [
+      4,
+      2000
+    ],
+    "kappa_NeighborSpeedZ": [
+      4,
+      2000
+    ],
+    "kappa_NeighborSpeedZ|Track": [
+      4,
+      2000,
+      59
+    ],
+    "kappa_NeighborSpeedZ|Track_sigma": [
+      4,
+      2000
+    ],
+    "kappa_SpeedSq": [
+      4,
+      2000
+    ],
+    "kappa_SpeedZ": [
+      4,
+      2000
+    ],
+    "kappa_SpeedZ|Track": [
+      4,
+      2000,
+      59
+    ],
+    "kappa_SpeedZ|Track_sigma": [
+      4,
+      2000
+    ]
+  },
+  "posterior_vars": [
+    "1|Track",
+    "1|Track_kappa",
+    "Approach",
+    "Intercept",
+    "kappa_1|Track",
+    "kappa_1|Track_sigma",
+    "kappa_AlignmentZ",
+    "kappa_AlignmentZ|Track",
+    "kappa_AlignmentZ|Track_sigma",
+    "kappa_Approach",
+    "kappa_Approach:AlignmentZ",
+    "kappa_Approach:DistanceZ",
+    "kappa_Approach:NeighborSpeedZ",
+    "kappa_Approach:SpeedSq",
+    "kappa_Approach:SpeedZ",
+    "kappa_Approach|Track",
+    "kappa_Approach|Track_sigma",
+    "kappa_DistanceZ",
+    "kappa_DistanceZ|Track",
+    "kappa_DistanceZ|Track_sigma",
+    "kappa_Intercept",
+    "kappa_NeighborSpeedZ",
+    "kappa_NeighborSpeedZ|Track",
+    "kappa_NeighborSpeedZ|Track_sigma",
+    "kappa_SpeedSq",
+    "kappa_SpeedZ",
+    "kappa_SpeedZ|Track",
+    "kappa_SpeedZ|Track_sigma"
+  ],
+  "sha256": "610f002332abb623282de141e6e020baf1905201a7f190e3e5b9731b5f073b9a"
+}
