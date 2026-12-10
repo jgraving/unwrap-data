@@ -142,5 +142,9 @@ transform to web-mercator.
 ## Notes
 
 - All files are read-only research data; do not modify in place.
-- Originals for the directional experiment are also released at
-  [zenodo.org/doi/10.5281/zenodo.14353283](https://doi.org/10.5281/zenodo.14353283).
+- Originals for the directional experiment are `VR_TwoBands_8cm.zip` and
+  `VR_TwoBands_50cm.zip` in
+  [10.5281/zenodo.14354634](https://doi.org/10.5281/zenodo.14354634)
+  (Sayin et al. 2025, CC BY 4.0). The same deposit's main record,
+  [10.5281/zenodo.14353283](https://doi.org/10.5281/zenodo.14353283), holds
+  the `VR_DensityOrder_*` archives.
