@@ -1,0 +1,72 @@
+{
+  "data_sha256": "3a42a3998bca232422df69e58ea985d83cff665d83c18677ae31f74eaaf44e77",
+  "extra": {
+    "chains": 4,
+    "draws": 2000,
+    "formula": "Heading ~ offset(GroupHeading) + Approach + (1 | Track) | kappa ~ Approach + (1 + Approach | Track)",
+    "model": "zebra_masked5m Approach only",
+    "n_obs": 5862,
+    "seed": 42,
+    "target_accept": 0.95,
+    "tune": 2000
+  },
+  "n_posterior_vars": 10,
+  "posterior_shapes": {
+    "1|Track": [
+      4,
+      2000,
+      59
+    ],
+    "1|Track_kappa": [
+      4,
+      2000
+    ],
+    "Approach": [
+      4,
+      2000
+    ],
+    "Intercept": [
+      4,
+      2000
+    ],
+    "kappa_1|Track": [
+      4,
+      2000,
+      59
+    ],
+    "kappa_1|Track_sigma": [
+      4,
+      2000
+    ],
+    "kappa_Approach": [
+      4,
+      2000
+    ],
+    "kappa_Approach|Track": [
+      4,
+      2000,
+      59
+    ],
+    "kappa_Approach|Track_sigma": [
+      4,
+      2000
+    ],
+    "kappa_Intercept": [
+      4,
+      2000
+    ]
+  },
+  "posterior_vars": [
+    "1|Track",
+    "1|Track_kappa",
+    "Approach",
+    "Intercept",
+    "kappa_1|Track",
+    "kappa_1|Track_sigma",
+    "kappa_Approach",
+    "kappa_Approach|Track",
+    "kappa_Approach|Track_sigma",
+    "kappa_Intercept"
+  ],
+  "sha256": "73cb7a976a951f30a347059b63f3016a78602b227b71bbc450f408cce60c6c08"
+}
