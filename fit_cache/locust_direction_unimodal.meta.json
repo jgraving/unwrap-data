@@ -1,6 +1,7 @@
 {
   "extra": {
     "draws": 1000,
+    "mean_link": "identity",
     "model": "locust_direction_unimodal",
     "seed": 42,
     "target_accept": 0.9,
@@ -55,5 +56,5 @@
     "mu_pop",
     "mu_raw"
   ],
-  "sha256": "53656d37d22872fb568273e98ccbc833b767c0b52801a0612cca7c7237ecbe4a"
+  "sha256": "62c681aa3ac250a5a282afd224004d31b1d2ca8930edc5deb4ade48f29d33b4d"
 }
