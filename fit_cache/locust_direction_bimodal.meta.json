@@ -1,6 +1,7 @@
 {
   "extra": {
     "draws": 1000,
+    "mean_link": "identity",
     "model": "locust_direction_bimodal",
     "seed": 42,
     "target_accept": 0.9,
@@ -116,5 +117,5 @@
     "weights_logit_unsorted",
     "weights_pop"
   ],
-  "sha256": "c01fc410f4ff4f2e802d3c5073d32c94ebe15be84e99db18480620d8306ee023"
+  "sha256": "602c2d12dca71836177f21bfa4c61ff226a6db6531b0405b20af0de10ca0452c"
 }
