@@ -1,7 +1,7 @@
 {
   "data_sha256": "2a0ca151a2effc4c2acfee2e01b659b707038d272e3c1fab74d2625eb41dd96e",
   "extra": {
-    "draws": 1000,
+    "draws": 3000,
     "every": 2,
     "model": "locust_decision: bimodal",
     "offset": 0,
@@ -14,90 +14,90 @@
   "posterior_shapes": {
     "kappa": [
       4,
-      1000,
+      3000,
       52,
       2
     ],
     "kappa_log_pop_unsorted": [
       4,
-      1000,
+      3000,
       2
     ],
     "kappa_log_unsorted": [
       4,
-      1000,
+      3000,
       52,
       2
     ],
     "kappa_pop": [
       4,
-      1000,
+      3000,
       2
     ],
     "kappa_sigma": [
       4,
-      1000,
+      3000,
       2
     ],
     "kappa_sigma_unsorted": [
       4,
-      1000,
+      3000,
       2
     ],
     "logit_sigma": [
       4,
-      1000
+      3000
     ],
     "mu": [
       4,
-      1000,
+      3000,
       52,
       2
     ],
     "mu_kappa": [
       4,
-      1000,
+      3000,
       2
     ],
     "mu_kappa_unsorted": [
       4,
-      1000,
+      3000,
       2
     ],
     "mu_pop": [
       4,
-      1000,
+      3000,
       2
     ],
     "mu_pop_unsorted": [
       4,
-      1000,
+      3000,
       2
     ],
     "mu_unsorted": [
       4,
-      1000,
+      3000,
       52,
       2
     ],
     "weights": [
       4,
-      1000,
+      3000,
       52,
       2
     ],
     "weights_logit_pop": [
       4,
-      1000
+      3000
     ],
     "weights_logit_unsorted": [
       4,
-      1000,
+      3000,
       52
     ],
     "weights_pop": [
       4,
-      1000,
+      3000,
       2
     ]
   },
@@ -120,5 +120,5 @@
     "weights_logit_unsorted",
     "weights_pop"
   ],
-  "sha256": "42da595f099bb944dd891708cf2bdfd7f202d6ca4d47f484a77649773dad4126"
+  "sha256": "db7bc582838f3c9d0ab99ee4d29ce8779464ae9115bdaaecd937c2e308b806dc"
 }
