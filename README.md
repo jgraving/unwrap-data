@@ -159,7 +159,9 @@ bimodal mixture, the bat vMU and the zebra "+ neighbor alignment" model) and
 the five density–order candidates refitted to every third step. Each uses the
 specification, sampler settings and seed of the study's own pinned fit; the
 thinned tables come from `notebooks/heading_autocorrelation/data.py` in
-`jgraving/unwrap`. The bat snapshot leaves out the per-step `mu`, `kappa`
+`jgraving/unwrap`. The locust mixture is the exception: with the study's
+1,000 draws per chain it missed the gates on one locust (R-hat 1.030, bulk
+ESS 158), so it is sampled with 3,000 (R-hat 1.006, ESS 840). The bat snapshot leaves out the per-step `mu`, `kappa`
 and `p_goal`, which are rebuilt from the stored draws on load.
 
 ## Sources and attribution
