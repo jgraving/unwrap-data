@@ -139,6 +139,18 @@ transform to web-mercator.
 - `goldschtein_bats/agamon_hula_lake_outline.geojson` — shoreline polygon
   of the Agamon (Hula) lake used as the natural-homing destination.
 
+## `periwinkles/` — blue periwinkle heading and distance data
+
+Headings and distances moved by 31 small blue periwinkles (*Nodilittorina
+unifasciata*) after they were transplanted downshore from the height at which
+they normally live (Fisher 1993, Appendix B.20; data supplied by A. Underwood
+and G. Chapman). Input to `unwrap/notebooks/periwinkle_rotation/`.
+
+- `periwinkles/periwinkles.csv` — `distance` and `direction` (radians), one
+  row per animal. Byte-identical to Bambi's `bmb.load_data("periwinkles")`
+  file (figshare file 34446077, SHA-256 `50da9791...923a`), copied here so
+  the analysis no longer fetches it unpinned.
+
 ## Sources and attribution
 
 The data in this repository are licensed under
@@ -154,6 +166,7 @@ dataset, cite this repository and the source listed for that dataset.
 | `beetle_security_light/` | `Behaviour/SecurityLightBergsig.txt` in [JJFosterLab/light-pollution](https://github.com/JJFosterLab/light-pollution), shared by the authors | Released here under CC BY 4.0 by the authors | Foster et al. (2021) *Curr. Biol.*, [10.1016/j.cub.2021.06.038](https://doi.org/10.1016/j.cub.2021.06.038) |
 | `zebra_bearings/` | Bearings, postures and mosaic crop for flights 066, 074, 083 and 088, collected by Blair R. Costelloe and the HerdHover project at Mpala Conservancy, Kenya, and released here for the first time with permission. observation088's trajectories and orthomosaic are also published in Koger et al. (2023) data, [10.17617/3.emrzgh](https://doi.org/10.17617/3.emrzgh) (CC0 1.0). | CC BY 4.0 (this repository) | This repository, Blair R. Costelloe and the HerdHover project; Koger et al. (2023) *J. Anim. Ecol.*, [10.1111/1365-2656.13904](https://doi.org/10.1111/1365-2656.13904), for observation088 |
 | `goldshtein_bats/` | Goldshtein et al. (2024) data, [10.17632/fr48bmnhxj.1](https://doi.org/10.17632/fr48bmnhxj.1) | CC BY 4.0 | Goldshtein et al. (2024) *Science*, [10.1126/science.adn6269](https://doi.org/10.1126/science.adn6269) |
+| `periwinkles/` | Bambi's `periwinkles` dataset ([figshare file 34446077](https://ndownloader.figshare.com/files/34446077)), transcribed from Fisher (1993) Appendix B.20 | Published data table, redistributed as in Bambi | Fisher (1993) *Statistical Analysis of Circular Data*, Cambridge University Press; data supplied by A. Underwood and G. Chapman |
 | `fit_cache/`, `loio/` | Model fits and derived outputs produced for this repository | CC BY 4.0 | This repository |
 
 ## Notes
