@@ -164,6 +164,15 @@ thinned tables come from `notebooks/heading_autocorrelation/data.py` in
 ESS 158), so it is sampled with 3,000 (R-hat 1.006, ESS 840). The bat snapshot leaves out the per-step `mu`, `kappa`
 and `p_goal`, which are rebuilt from the stored draws on load.
 
+The zebra model now takes its group predictors from the 3 nearest neighbors
+(`zebra_masked5m_k3_*`). `hac_zebra_masked5m_k3_M2_every2` is its "+ neighbor
+alignment" model refitted to every second 5 m step, and
+`hac_zebra_masked2m_k3_M2` the same model fitted to all steps of the zebra
+table rediscretized at 2 m (15,548 steps; predictors standardized within the
+2 m table) for the step-length section of the appendix. Both use the study's
+sampler settings and seed 42. `hac_zebra_masked5m_M2_every2` is the
+all-neighbor refit it replaces.
+
 ## Sources and attribution
 
 The data in this repository are licensed under
