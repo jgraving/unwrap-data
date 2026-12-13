@@ -1,0 +1,31 @@
+{
+  "data_sha256": "447b91c5e6f92ec306469735b60eb3b5d6c492afbeb6be277882a706d651f6f2",
+  "extra": {
+    "chains": 4,
+    "draws": 1000,
+    "model": "periwinkles_rotated_vm_identity",
+    "seed": 42,
+    "tune": 1000
+  },
+  "n_posterior_vars": 3,
+  "posterior_shapes": {
+    "Intercept": [
+      4,
+      1000
+    ],
+    "kappa": [
+      4,
+      1000
+    ],
+    "log_distance": [
+      4,
+      1000
+    ]
+  },
+  "posterior_vars": [
+    "Intercept",
+    "kappa",
+    "log_distance"
+  ],
+  "sha256": "40fa45637e985963c834a7b8b6b0ee331ed53566d7c77155be6b6299b53961d5"
+}
