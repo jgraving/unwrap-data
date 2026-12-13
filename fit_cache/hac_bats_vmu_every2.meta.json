@@ -1,0 +1,85 @@
+{
+  "data_sha256": "85afd9f9c46b07b7c9390c706007a5ab7017f69c48aad24df29accf6a7a2df65",
+  "extra": {
+    "draws": 2000,
+    "every": 2,
+    "model": "bat_homing: vmu",
+    "offset": 0,
+    "sampler": "pymc",
+    "seed": 123,
+    "target_accept": 0.9,
+    "tune": 2000
+  },
+  "n_posterior_vars": 12,
+  "posterior_shapes": {
+    "beta_treat": [
+      4,
+      2000,
+      3
+    ],
+    "eta_kappa0": [
+      4,
+      2000
+    ],
+    "eta_kappa_tag": [
+      4,
+      2000,
+      67
+    ],
+    "kappa_treat": [
+      4,
+      2000,
+      3
+    ],
+    "logit_p0": [
+      4,
+      2000
+    ],
+    "logit_p_tag": [
+      4,
+      2000,
+      67
+    ],
+    "mu0": [
+      4,
+      2000
+    ],
+    "mu_tag": [
+      4,
+      2000,
+      67
+    ],
+    "mu_tag_kappa": [
+      4,
+      2000
+    ],
+    "mu_treat": [
+      4,
+      2000,
+      3
+    ],
+    "sigma_kappa_tag": [
+      4,
+      2000
+    ],
+    "sigma_p_tag": [
+      4,
+      2000
+    ]
+  },
+  "posterior_vars": [
+    "beta_treat",
+    "eta_kappa0",
+    "eta_kappa_tag",
+    "kappa_treat",
+    "logit_p0",
+    "logit_p_tag",
+    "mu0",
+    "mu_tag",
+    "mu_tag_kappa",
+    "mu_treat",
+    "sigma_kappa_tag",
+    "sigma_p_tag"
+  ],
+  "sha256": "a659bf947bdafe2e90b789c0fc497ae976373e7d124eae9cb8b85c32611c2ad8"
+}

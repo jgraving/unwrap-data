@@ -1,0 +1,48 @@
+{
+  "data_sha256": "e041a01c61c8b45c04ee839af7e63ae62beb82edcafe02f252b03c54ff51fe7d",
+  "extra": {
+    "adaptation": "low_rank",
+    "chains": 4,
+    "draws": 1000,
+    "every": 3,
+    "model": "locust_alignment: intercept-only",
+    "offset": 0,
+    "sampler": "nutpie",
+    "seed": 123,
+    "target_accept": 0.9,
+    "tune": 2000
+  },
+  "n_posterior_vars": 5,
+  "posterior_shapes": {
+    "Intercept": [
+      4,
+      1000
+    ],
+    "kappa_1|animal_id": [
+      4,
+      1000,
+      444
+    ],
+    "kappa_1|animal_id_offset": [
+      4,
+      1000,
+      444
+    ],
+    "kappa_1|animal_id_sigma": [
+      4,
+      1000
+    ],
+    "kappa_Intercept": [
+      4,
+      1000
+    ]
+  },
+  "posterior_vars": [
+    "Intercept",
+    "kappa_1|animal_id",
+    "kappa_1|animal_id_offset",
+    "kappa_1|animal_id_sigma",
+    "kappa_Intercept"
+  ],
+  "sha256": "3921c44906b76d8a885d4b32c439192d538b6fd15ecac4f6ef2a5ebfaaa98f65"
+}
