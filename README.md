@@ -151,6 +151,17 @@ and G. Chapman). Input to `unwrap/notebooks/periwinkle_rotation/`.
   file (figshare file 34446077, SHA-256 `50da9791...923a`), copied here so
   the analysis no longer fetches it unpinned.
 
+## `fit_cache/hac_*` — refits on thinned steps (serial-dependence appendix)
+
+The trajectory models refitted to every second step of each animal's path
+(density–order final fit on both halves, the locust direction-choice
+bimodal mixture, the bat vMU and the zebra "+ neighbor alignment" model) and
+the five density–order candidates refitted to every third step. Each uses the
+specification, sampler settings and seed of the study's own pinned fit; the
+thinned tables come from `notebooks/heading_autocorrelation/data.py` in
+`jgraving/unwrap`. The bat snapshot leaves out the per-step `mu`, `kappa`
+and `p_goal`, which are rebuilt from the stored draws on load.
+
 ## Sources and attribution
 
 The data in this repository are licensed under
