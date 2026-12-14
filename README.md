@@ -95,7 +95,8 @@ Pre-approach vs post-approach predator-escape bearings (the input to
 - `zebra_panel_a/postures_observation088.parquet` — full posture keypoints
   (`frame`, `track_number`, `kp0_x..kp9_y`, UTM 37N meters) for the 18
   tracks of `observation088`, limited to the frames drawn in the escape-map
-  figure's two callouts (frames 13,100 ± 48 and 76,470 ± 48; 3,492 rows).
+  figure's two callouts and its step panel (frames 13,052–13,159, i.e.
+  13,100 ± 48 plus the focal step to 13,159, and 76,470 ± 48; 3,690 rows).
   Keypoints 8 (rump) and 3 (shoulder) are the body axis whose bearings are
   in `raw/`.
 - `zebra_bearings/mosaic/manifest.json` + `tile_{000..007}.png` — a
