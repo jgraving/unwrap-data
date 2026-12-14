@@ -113,7 +113,7 @@ Pre-approach vs post-approach predator-escape bearings (the input to
   / condition columns already encode their effect; these are kept for
   provenance and to re-derive bearings from postures.
 
-## `goldschtein_bats/` — bat homing-tracking data
+## `goldshtein_bats/` — bat homing-tracking data
 
 Raw data for `unwrap/goldshtein_bats.ipynb` — post-localization homing
 tracks of wild bats between their roost and a distant feeding site, with
@@ -121,11 +121,11 @@ each track tagged with a destination (roost vs lake). Columns are in the
 original tracking-export layout; see the notebook for the coordinate
 transform to web-mercator.
 
-- `goldschtein_bats/dataAll_trackDest.xls` — the main input: raw
+- `goldshtein_bats/dataAll_trackDest.xls` — the main input: raw
   post-localization tracking tracks with a per-track destination
   (read via `pd.read_excel`).
-- `goldschtein_bats/all_bats_info.xls` — per-bat metadata table.
-- `goldschtein_bats/agamon_hula_lake_outline.geojson` — shoreline polygon
+- `goldshtein_bats/all_bats_info.xls` — per-bat metadata table.
+- `goldshtein_bats/agamon_hula_lake_outline.geojson` — shoreline polygon
   of the Agamon (Hula) lake used as the natural-homing destination.
 
 ## `periwinkles/` — blue periwinkle heading and distance data
@@ -179,6 +179,21 @@ dataset, cite this repository and the source listed for that dataset.
 | `goldshtein_bats/` | Goldshtein et al. (2024) data, [10.17632/fr48bmnhxj.1](https://doi.org/10.17632/fr48bmnhxj.1) | CC BY 4.0 | Goldshtein et al. (2024) *Science*, [10.1126/science.adn6269](https://doi.org/10.1126/science.adn6269) |
 | `periwinkles/` | Bambi's `periwinkles` dataset ([figshare file 34446077](https://ndownloader.figshare.com/files/34446077)), transcribed from Fisher (1993) Appendix B.20 | Published data table, redistributed as in Bambi | Fisher (1993) *Statistical Analysis of Circular Data*, Cambridge University Press; data supplied by A. Underwood and G. Chapman |
 | `fit_cache/`, `loio/` | Model fits and derived outputs produced for this repository | CC BY 4.0 | This repository |
+
+## How to cite
+
+If you reanalyse one of these datasets, cite the original study and the
+data deposit listed in the table above, as well as this repository.
+[`CITATION.bib`](CITATION.bib) has BibTeX entries for every dataset here,
+and the unwrap documentation lists each dataset's citation in plain text
+and BibTeX at <https://circularstats.org/unwrap/datasets/>.
+
+This repository:
+
+> Graving, J. M., Sayin, S., Costelloe, B. R., Goldshtein, A., and Foster,
+> J. J. unwrap-data: datasets and model fits for *Unwrapping Circular
+> Statistics with Bayesian Multilevel Models*.
+> <https://github.com/jgraving/unwrap-data>
 
 ## Notes
 
