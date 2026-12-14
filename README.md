@@ -85,31 +85,19 @@ Pre-approach vs post-approach predator-escape bearings (the input to
   observation. `zebra_bearings.csv` carries the same flag, and
   `zebra_bearings_blocks.parquet`'s `PostStimulus` inherited the mistake
   (088 blocks split at 53,903, not 72,703). The raw files are kept as-is.
-- `zebra_bearings/postures/observation088-{0..17}.parquet` — posture keypoint
-  positions for the 18 animals of flight `observation088`, the input to the
-  map panels of `unwrap/notebooks/zebra_escape.ipynb` (its "Map the escape
-  response onto the ground" section). The original
-  `observation088-postures.npy` array `(18, 90732, 10, 2)` (UTM 37N meters)
-  is split per tracked animal into wide float64 parquets
-  (`frame`, `track_number`, `kp0_x..kp9_y`); the split was verified
-  element-for-element against the npy (`equal_nan`) by
-  `tools/prepare_zebra_map_data.py` in the `unwrap` repo. Keypoint 0 is the
-  animal centre (its trajectory); keypoints 8 (rump) and 3 (shoulder) are the
-  body axis whose bearings are already in `raw/`.
-- `zebra_bearings/postures/observation066-{0..22}.parquet`,
-  `observation074-{0..11}.parquet`, `observation083-{0..69}.parquet` — the
-  same wide-parquet posture split for three more flights: 066
-  `(23, 81083, 10, 2)` — 18 Grevy's + 5 impala tracks, 108.5 MB; 074
-  `(12, 88689, 10, 2)` — 12 Grevy's, 148.5 MB; 083 `(70, 85050, 10, 2)` —
-  11 Grevy's + 59 impala tracks, 113.4 MB (total 0.37 GB, largest file
-  14.1 MB). All tracks in each npy are kept, impala included; the species of
-  every track index is in `spp_ids.csv`. Track order matches `spp_ids.csv`
-  and `raw/`: `observationXXX-i` is npy index `i`, and the rump-to-shoulder
-  bearing recomputed from the keypoints matches `raw/`'s `compass_bearing`
-  (median difference ≤ 0.15°). Produced by
-  `tools/prepare_zebra_map_data.py::npy_to_parquets` and verified
-  lossless element-for-element against the npy (`equal_nan`), exactly as for
-  088.
+- `zebra_bearings/postures/observationXXX-i.parquet` — animal positions
+  (UTM 37N meters) for the 59 Grevy's zebra tracks of flights 066, 074, 083
+  and 088, one file per track (`frame`, `track_number`, `kp0_x`, `kp0_y`).
+  Keypoint 0 is the animal centre, i.e. its trajectory. Track names match
+  `raw/` and `spp_ids.csv` (`observationXXX-i` is track index `i`).
+  Exported from the original posture arrays by
+  `tools/prepare_zebra_map_data.py` in the `unwrap` repo.
+- `zebra_panel_a/postures_observation088.parquet` — full posture keypoints
+  (`frame`, `track_number`, `kp0_x..kp9_y`, UTM 37N meters) for the 18
+  tracks of `observation088`, limited to the frames drawn in the escape-map
+  figure's two callouts (frames 13,100 ± 48 and 76,470 ± 48; 3,492 rows).
+  Keypoints 8 (rump) and 3 (shoulder) are the body axis whose bearings are
+  in `raw/`.
 - `zebra_bearings/mosaic/manifest.json` + `tile_{000..007}.png` — a
   native-resolution (0.02707 m/px), lossless RGBA crop of the aerial
   orthomosaic `riverside4_5_11_merge_transparent_mosaic_group1.tif`
@@ -186,7 +174,7 @@ dataset, cite this repository and the source listed for that dataset.
 | `directional/` | `VR_TwoBands_8cm.zip`, `VR_TwoBands_50cm.zip` in [10.5281/zenodo.14354634](https://doi.org/10.5281/zenodo.14354634) | CC BY 4.0 | Sayin et al. (2025) *Science* 387:995, [10.1126/science.adq7832](https://doi.org/10.1126/science.adq7832) |
 | `density_order/` | Sayin et al. (2025) Zenodo deposit, [10.5281/zenodo.14353283](https://doi.org/10.5281/zenodo.14353283) | CC BY 4.0 | Sayin et al. (2025), as above |
 | `beetle_security_light/` | `Behaviour/SecurityLightBergsig.txt` in [JJFosterLab/light-pollution](https://github.com/JJFosterLab/light-pollution), shared by the authors | Released here under CC BY 4.0 by the authors | Foster et al. (2021) *Curr. Biol.*, [10.1016/j.cub.2021.06.038](https://doi.org/10.1016/j.cub.2021.06.038) |
-| `zebra_bearings/` | Bearings, postures and mosaic crop for flights 066, 074, 083 and 088, collected by Blair R. Costelloe and the HerdHover project at Mpala Conservancy, Kenya, and released here for the first time with permission. observation088's trajectories and orthomosaic are also published in Koger et al. (2023) data, [10.17617/3.emrzgh](https://doi.org/10.17617/3.emrzgh) (CC0 1.0). | CC BY 4.0 (this repository) | This repository, Blair R. Costelloe and the HerdHover project; Koger et al. (2023) *J. Anim. Ecol.*, [10.1111/1365-2656.13904](https://doi.org/10.1111/1365-2656.13904), for observation088 |
+| `zebra_bearings/` | Bearings, positions, callout postures and mosaic crop for flights 066, 074, 083 and 088, collected by Blair R. Costelloe and the HerdHover project at Mpala Conservancy, Kenya, and released here for the first time with permission. observation088's trajectories and orthomosaic are also published in Koger et al. (2023) data, [10.17617/3.emrzgh](https://doi.org/10.17617/3.emrzgh) (CC0 1.0). | CC BY 4.0 (this repository) | This repository, Blair R. Costelloe and the HerdHover project; Koger et al. (2023) *J. Anim. Ecol.*, [10.1111/1365-2656.13904](https://doi.org/10.1111/1365-2656.13904), for observation088 |
 | `goldshtein_bats/` | Goldshtein et al. (2024) data, [10.17632/fr48bmnhxj.1](https://doi.org/10.17632/fr48bmnhxj.1) | CC BY 4.0 | Goldshtein et al. (2024) *Science*, [10.1126/science.adn6269](https://doi.org/10.1126/science.adn6269) |
 | `periwinkles/` | Bambi's `periwinkles` dataset ([figshare file 34446077](https://ndownloader.figshare.com/files/34446077)), transcribed from Fisher (1993) Appendix B.20 | Published data table, redistributed as in Bambi | Fisher (1993) *Statistical Analysis of Circular Data*, Cambridge University Press; data supplied by A. Underwood and G. Chapman |
 | `fit_cache/`, `loio/` | Model fits and derived outputs produced for this repository | CC BY 4.0 | This repository |
