@@ -140,6 +140,23 @@ and G. Chapman). Input to `unwrap/notebooks/periwinkle_rotation/`.
   file (figshare file 34446077, SHA-256 `50da9791...923a`), copied here so
   the analysis no longer fetches it unpinned.
 
+## `black_bears/` — American black bear camera-trap occasions
+
+Hourly camera-trap detections of American black bears (*Ursus americanus*)
+at 100 sites in northern Minnesota, springs and falls of 2016 to 2018, from
+Iannarilli, Gerber, Erb and Fieberg (2025). Input to
+`unwrap/notebooks/periodic_not_circular.ipynb` (Python and R).
+
+- `black_bears/occasions_cbind_Ursus_americanus_seasons.csv` — the authors'
+  own occasion table (their Tutorial 5): one row per site (`Site`), hour of
+  the day (`Time`, 0-23) and season (`Season`, `S` or `F`), with the number
+  of one-hour occasions with a bear (`success`) and without one (`failure`).
+  4,800 rows. A byte-for-byte copy of `data_output/occasions_cbind_Ursus_americanus_seasons.csv`
+  in [FabiolaIannarilli/HMs_Activity](https://github.com/FabiolaIannarilli/HMs_Activity)
+  at commit `1757b82812a108eaf52616db95dc6ac32fe81069` (MD5
+  `640b6059f886cf394e68ecd5e90dc606`), copied here so the example does not
+  depend on that repository staying as it is.
+
 ## `fit_cache/hac_*` — refits on thinned steps (serial-dependence appendix)
 
 The trajectory models refitted to every second step of each animal's path
@@ -178,6 +195,7 @@ dataset, cite this repository and the source listed for that dataset.
 | `zebra_bearings/` | Bearings, positions, callout postures and mosaic crop for flights 066, 074, 083 and 088, collected by Blair R. Costelloe and the HerdHover project at Mpala Conservancy, Kenya, and released here for the first time with permission. observation088's trajectories and orthomosaic are also published in Koger et al. (2023) data, [10.17617/3.emrzgh](https://doi.org/10.17617/3.emrzgh) (CC0 1.0). | CC BY 4.0 (this repository) | This repository, Blair R. Costelloe and the HerdHover project; Koger et al. (2023) *J. Anim. Ecol.*, [10.1111/1365-2656.13904](https://doi.org/10.1111/1365-2656.13904), for observation088 |
 | `goldshtein_bats/` | Goldshtein et al. (2024) data, [10.17632/fr48bmnhxj.1](https://doi.org/10.17632/fr48bmnhxj.1) | CC BY 4.0 | Goldshtein et al. (2024) *Science*, [10.1126/science.adn6269](https://doi.org/10.1126/science.adn6269) |
 | `periwinkles/` | Bambi's `periwinkles` dataset ([figshare file 34446077](https://ndownloader.figshare.com/files/34446077)), transcribed from Fisher (1993) Appendix B.20 | Published data table, redistributed as in Bambi | Fisher (1993) *Statistical Analysis of Circular Data*, Cambridge University Press; data supplied by A. Underwood and G. Chapman |
+| `black_bears/` | `data_output/occasions_cbind_Ursus_americanus_seasons.csv` in [FabiolaIannarilli/HMs_Activity](https://github.com/FabiolaIannarilli/HMs_Activity) at commit `1757b82`; archived with the paper's data at [10.13020/w1x9-3650](https://doi.org/10.13020/w1x9-3650) | CC BY 4.0 | Iannarilli et al. (2025) *J. Anim. Ecol.* 94:182, [10.1111/1365-2656.14213](https://doi.org/10.1111/1365-2656.14213) |
 | `fit_cache/`, `loio/` | Model fits and derived outputs produced for this repository | CC BY 4.0 | This repository |
 
 ## How to cite
