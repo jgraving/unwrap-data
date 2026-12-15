@@ -1,0 +1,98 @@
+{
+  "data_sha256": "7b374986c5d39c098abadeed9ade4c3ad60433a4dc51c11ea7c6afdf7c3cbabd",
+  "data_summary": {
+    "columns": {
+      "HeadingRadians": {
+        "abs_sum": 12222.6417209443,
+        "dtype": "float64",
+        "max": 3.140969499,
+        "min": -3.1384967766,
+        "nan": 0,
+        "sum": -105.3070466901,
+        "sum_sq": 18501.170610723075,
+        "weighted_sum": 269.4395749885085
+      },
+      "tag": {
+        "dtype": "text",
+        "sha256": "b16e75ee86e22c67bcd47a486f9be66522cc9ccea93285ab5d99018c0321c899"
+      },
+      "treatment": {
+        "dtype": "text",
+        "sha256": "14787a684e999f7cd3def8dda63510909cf9e1430a357a29cabd213ebce5e0e0"
+      }
+    },
+    "rows": 13573
+  },
+  "extra": {
+    "draws": 2000,
+    "model": "vm_baseline",
+    "seed": 123,
+    "stripped": [
+      "log_likelihood"
+    ],
+    "target_accept": 0.9,
+    "tune": 2000
+  },
+  "n_posterior_vars": 10,
+  "posterior_shapes": {
+    "1|tag": [
+      4,
+      2000,
+      67
+    ],
+    "1|tag_offset": [
+      4,
+      2000,
+      67
+    ],
+    "1|tag_sigma": [
+      4,
+      2000
+    ],
+    "Intercept": [
+      4,
+      2000
+    ],
+    "kappa_1|tag": [
+      4,
+      2000,
+      67
+    ],
+    "kappa_1|tag_offset": [
+      4,
+      2000,
+      67
+    ],
+    "kappa_1|tag_sigma": [
+      4,
+      2000
+    ],
+    "kappa_Intercept": [
+      4,
+      2000
+    ],
+    "kappa_treatment": [
+      4,
+      2000,
+      3
+    ],
+    "treatment": [
+      4,
+      2000,
+      3
+    ]
+  },
+  "posterior_vars": [
+    "1|tag",
+    "1|tag_offset",
+    "1|tag_sigma",
+    "Intercept",
+    "kappa_1|tag",
+    "kappa_1|tag_offset",
+    "kappa_1|tag_sigma",
+    "kappa_Intercept",
+    "kappa_treatment",
+    "treatment"
+  ],
+  "sha256": "d0fbbef8985d2434892c4ee26422f42df66b95df3a7e5beb1b8b0696cf9ac195"
+}
