@@ -173,7 +173,7 @@ dataset, cite this repository and the source listed for that dataset.
 | Directory | Source data | Source license | Cite |
 |---|---|---|---|
 | `directional/` | `VR_TwoBands_8cm.zip`, `VR_TwoBands_50cm.zip` in [10.5281/zenodo.14354634](https://doi.org/10.5281/zenodo.14354634) | CC BY 4.0 | Sayin et al. (2025) *Science* 387:995, [10.1126/science.adq7832](https://doi.org/10.1126/science.adq7832) |
-| `density_order/` | Sayin et al. (2025) Zenodo deposit, [10.5281/zenodo.14353283](https://doi.org/10.5281/zenodo.14353283) | CC BY 4.0 | Sayin et al. (2025), as above |
+| `density_order/` | `VR_DensityOrder_Part1.zip` to `Part3.zip` in the Sayin et al. (2025) Zenodo main record, [10.5281/zenodo.14353283](https://doi.org/10.5281/zenodo.14353283), and `VR_DensityOrder_Part4.zip` in its Subrepository1, [10.5281/zenodo.14354634](https://doi.org/10.5281/zenodo.14354634) | CC BY 4.0 | Sayin et al. (2025), as above |
 | `beetle_security_light/` | `Behaviour/SecurityLightBergsig.txt` in [JJFosterLab/light-pollution](https://github.com/JJFosterLab/light-pollution), shared by the authors | Released here under CC BY 4.0 by the authors | Foster et al. (2021) *Curr. Biol.*, [10.1016/j.cub.2021.06.038](https://doi.org/10.1016/j.cub.2021.06.038) |
 | `zebra_bearings/` | Bearings, positions, callout postures and mosaic crop for flights 066, 074, 083 and 088, collected by Blair R. Costelloe and the HerdHover project at Mpala Conservancy, Kenya, and released here for the first time with permission. observation088's trajectories and orthomosaic are also published in Koger et al. (2023) data, [10.17617/3.emrzgh](https://doi.org/10.17617/3.emrzgh) (CC0 1.0). | CC BY 4.0 (this repository) | This repository, Blair R. Costelloe and the HerdHover project; Koger et al. (2023) *J. Anim. Ecol.*, [10.1111/1365-2656.13904](https://doi.org/10.1111/1365-2656.13904), for observation088 |
 | `goldshtein_bats/` | Goldshtein et al. (2024) data, [10.17632/fr48bmnhxj.1](https://doi.org/10.17632/fr48bmnhxj.1) | CC BY 4.0 | Goldshtein et al. (2024) *Science*, [10.1126/science.adn6269](https://doi.org/10.1126/science.adn6269) |
@@ -200,7 +200,9 @@ This repository:
 - All files are read-only research data; do not modify in place.
 - Originals for the directional experiment are `VR_TwoBands_8cm.zip` and
   `VR_TwoBands_50cm.zip` in
-  [10.5281/zenodo.14354634](https://doi.org/10.5281/zenodo.14354634)
-  (Sayin et al. 2025, CC BY 4.0). The same deposit's main record,
-  [10.5281/zenodo.14353283](https://doi.org/10.5281/zenodo.14353283), holds
-  the `VR_DensityOrder_*` archives.
+  [10.5281/zenodo.14354634](https://doi.org/10.5281/zenodo.14354634),
+  "The Behavioral Mechanisms Governing Collective Motion in Swarming Locusts
+  (Subrepository1)" (Sayin et al. 2025, CC BY 4.0). The deposit's main
+  record, [10.5281/zenodo.14353283](https://doi.org/10.5281/zenodo.14353283),
+  holds `VR_DensityOrder_Part1.zip` to `VR_DensityOrder_Part3.zip`, and
+  Subrepository1 holds `VR_DensityOrder_Part4.zip`.
