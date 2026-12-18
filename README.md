@@ -7,6 +7,21 @@ only the parts you actually need.
 The two locust experiments were conducted at different times by different
 people; their data live in separate directories and are unrelated.
 
+## History rewrite (December 2026)
+
+On 2026-12-18 this repository's history was rewritten to remove the full
+posture keypoints (`kp0`–`kp9`) that earlier commits held under
+`zebra_bearings/postures/`. In every commit those files now carry only
+keypoint 0, exactly as on `main` today, and the files of tracks that are no
+longer released were dropped. Nothing else changed: every other file in
+every commit is byte-identical, and the 17 commits before 2026-11-17 keep
+their IDs.
+
+All commits from 2026-11-17 onward got new IDs. The pins in `jgraving/unwrap`
+point at the new IDs. A clone made before the rewrite has diverged history
+and should be deleted and cloned again (for the `unwrap` loaders, delete
+`~/.cache/unwrap-data`). Do not push from an old clone.
+
 ## `directional/` — locust directional-preference data
 
 Per-individual raw tracking data from the Sayin et al. (2025) VR directional
