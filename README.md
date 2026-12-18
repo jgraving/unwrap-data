@@ -1,8 +1,10 @@
 # unwrap-data
 
-Raw datasets used by the `jgraving/unwrap` analysis notebooks. Kept in a
-separate repository so that `unwrap` itself stays small — clone or download
-only the parts you actually need.
+Datasets and model fits for the `jgraving/unwrap` analysis notebooks and the
+paper *Unwrapping Circular Statistics with Bayesian Multilevel Models*. Kept in
+a separate repository so that `unwrap` itself stays small — clone or download
+only the parts you actually need. The `unwrap.datasets` loaders (Python) and
+`ensure_data` (R) fetch it for you.
 
 The two locust experiments were conducted at different times by different
 people; their data live in separate directories and are unrelated.
@@ -51,13 +53,14 @@ trial, and stimulus presentation):
 - `beetle_security_light/SecurityLightBergsig.txt`
   (`Experiment`, `Beetle`, `Trial`, `Heading` in degrees).
 
-The `unwrap/beetles.ipynb` notebook loads it, converts headings to radians,
+The `unwrap/notebooks/beetle_light_pollution/` notebook loads it, converts headings to radians,
 and refits a circular mixture model of light preference per beetle.
 
 ## `zebra_bearings/` — zebra escape-bearings data
 
-Pre-approach vs post-approach predator-escape bearings (the input to
-`unwrap/zebra_escape.ipynb`):
+Grevy's zebra positions and bearings before and after a drone approach, for
+flights (observations) 066, 074, 083 and 088 (the input to
+`unwrap/notebooks/zebra_group_escape/`):
 
 - `zebra_bearings/zebra_bearings_blocks.parquet` — preprocessed block bearings
   (300-frame mean direction per track and condition):
@@ -68,7 +71,7 @@ Pre-approach vs post-approach predator-escape bearings (the input to
   This is an *exported view* of the raw data below — it can be reproduced
   exactly from `zebra_bearings/raw/`.
 - `zebra_bearings/raw/*.parquet` — the raw per-frame bearings, one file per
-  tracked animal (59 files, 4 zebras, 3,897,536 frames). Columns:
+  Grevy's zebra track (59 files across the four flights, 3,897,536 frames). Columns:
   `observation` (str), `track_number` (str), `frame` (int),
   `compass_bearing` (float, degrees), `pre_scare` (bool), `row_index` (int,
   the row number in the original CSV; needed to reassemble the exact
@@ -99,6 +102,9 @@ Pre-approach vs post-approach predator-escape bearings (the input to
   13,100 ± 48 plus the focal step to 13,159, and 76,470 ± 48; 3,690 rows).
   Keypoints 8 (rump) and 3 (shoulder) are the body axis whose bearings are
   in `raw/`.
+- `zebra_panel_a/088-5_f13100.jpg`, `088-5_f76470.jpg` and `extents.json` —
+  the two cropped drone video frames drawn in the escape-map figure's callouts,
+  with their map extents.
 - `zebra_bearings/mosaic/manifest.json` + `tile_{000..007}.png` — a
   native-resolution (0.02707 m/px), lossless RGBA crop of the aerial
   orthomosaic `riverside4_5_11_merge_transparent_mosaic_group1.tif`
@@ -115,7 +121,7 @@ Pre-approach vs post-approach predator-escape bearings (the input to
 
 ## `goldshtein_bats/` — bat homing-tracking data
 
-Raw data for `unwrap/goldshtein_bats.ipynb` — post-localization homing
+Raw data for `unwrap/notebooks/bat_homing/` — post-localization homing
 tracks of wild bats between their roost and a distant feeding site, with
 each track tagged with a destination (roost vs lake). Columns are in the
 original tracking-export layout; see the notebook for the coordinate
@@ -156,6 +162,29 @@ Iannarilli, Gerber, Erb and Fieberg (2025). Input to
   at commit `1757b82812a108eaf52616db95dc6ac32fe81069` (MD5
   `640b6059f886cf394e68ecd5e90dc606`), copied here so the example does not
   depend on that repository staying as it is.
+
+## `fit_cache/` — pinned model fits
+
+The fits the notebooks and paper figures load instead of refitting, so results
+reproduce without hours of sampling:
+
+- `*.nc` — Python fits (ArviZ InferenceData), with a `*.meta.json` recording
+  the formula, sampler settings, seed and the SHA-256 fingerprint of the data
+  table (`data_sha256`) the fit was made on.
+- `*.rds` — the matching R (brms/CmdStan) fits, where a study has one.
+- `data_rows/<sha256>.json.gz` — the rows of the pinned study tables, named by
+  the fingerprint their fits record, so a fit's input can be checked exactly.
+- File names start with the study: `beetles_*`, `locust_*` (direction choice
+  and density/order), `zebra_*`, `bats_*`, `periwinkles_*`, `periodic_*` and
+  `circular_regression_*`. The zebra fits in use are `zebra_masked5m_k3_*`
+  (group predictors from the 3 nearest neighbors).
+
+## `loio/` — leave-one-individual-out CV
+
+`loio/locust_density_order/` holds the exact leave-one-animal-out expected log
+predictive density for each of the five locust density/order specifications
+(one CSV per specification, 444 refits each). Its `README.md` describes the
+model, sampler and convergence gates.
 
 ## `fit_cache/hac_*` — refits on thinned steps (serial-dependence appendix)
 
