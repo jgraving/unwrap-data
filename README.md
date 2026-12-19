@@ -1,6 +1,6 @@
 # unwrap-data
 
-Datasets and model fits for the `jgraving/unwrap` analysis notebooks and the
+Datasets for the `jgraving/unwrap` analysis notebooks and the
 paper *Unwrapping Circular Statistics with Bayesian Multilevel Models*. Kept in
 a separate repository so that `unwrap` itself stays small — clone or download
 only the parts you actually need. The `unwrap.datasets` loaders (Python) and
@@ -163,21 +163,15 @@ Iannarilli, Gerber, Erb and Fieberg (2025). Input to
   `640b6059f886cf394e68ecd5e90dc606`), copied here so the example does not
   depend on that repository staying as it is.
 
-## `fit_cache/` — pinned model fits
+## Model fits — moved to `jgraving/unwrap-fits`
 
-The fits the notebooks and paper figures load instead of refitting, so results
-reproduce without hours of sampling:
-
-- `*.nc` — Python fits (ArviZ InferenceData), with a `*.meta.json` recording
-  the formula, sampler settings, seed and the SHA-256 fingerprint of the data
-  table (`data_sha256`) the fit was made on.
-- `*.rds` — the matching R (brms/CmdStan) fits, where a study has one.
-- `data_rows/<sha256>.json.gz` — the rows of the pinned study tables, named by
-  the fingerprint their fits record, so a fit's input can be checked exactly.
-- File names start with the study: `beetles_*`, `locust_*` (direction choice
-  and density/order), `zebra_*`, `bats_*`, `periwinkles_*`, `periodic_*` and
-  `circular_regression_*`. The zebra fits in use are `zebra_masked5m_k3_*`
-  (group predictors from the 3 nearest neighbors).
+The pinned model fits (`fit_cache/`: the `.nc` and `.rds` snapshots, their
+`.meta.json` files and `data_rows/`) moved to
+[`jgraving/unwrap-fits`](https://github.com/jgraving/unwrap-fits), at the same
+paths and byte for byte (copied from this repository at `f80b86f`). That keeps
+this repository to the data. The history here is unchanged, so every fit stays
+available at the commits that `jgraving/unwrap` pins, and `unwrap.pinned`
+downloads fits from unwrap-fits first.
 
 ## `loio/` — leave-one-individual-out CV
 
@@ -185,28 +179,6 @@ reproduce without hours of sampling:
 predictive density for each of the five locust density/order specifications
 (one CSV per specification, 444 refits each). Its `README.md` describes the
 model, sampler and convergence gates.
-
-## `fit_cache/hac_*` — refits on thinned steps (serial-dependence appendix)
-
-The trajectory models refitted to every second step of each animal's path
-(density–order final fit on both halves, the locust direction-choice
-bimodal mixture, the bat vMU and the zebra "+ neighbor alignment" model) and
-the five density–order candidates refitted to every third step. Each uses the
-specification, sampler settings and seed of the study's own pinned fit; the
-thinned tables come from `notebooks/heading_autocorrelation/data.py` in
-`jgraving/unwrap`. The locust mixture is the exception: with the study's
-1,000 draws per chain it missed the gates on one locust (R-hat 1.030, bulk
-ESS 158), so it is sampled with 3,000 (R-hat 1.006, ESS 840). The bat snapshot leaves out the per-step `mu`, `kappa`
-and `p_goal`, which are rebuilt from the stored draws on load.
-
-The zebra model now takes its group predictors from the 3 nearest neighbors
-(`zebra_masked5m_k3_*`). `hac_zebra_masked5m_k3_M2_every2` is its "+ neighbor
-alignment" model refitted to every second 5 m step, and
-`hac_zebra_masked2m_k3_M2` the same model fitted to all steps of the zebra
-table rediscretized at 2 m (15,548 steps; predictors standardized within the
-2 m table) for the step-length section of the appendix. Both use the study's
-sampler settings and seed 42. `hac_zebra_masked5m_M2_every2` is the
-all-neighbor refit it replaces.
 
 ## Sources and attribution
 
@@ -225,7 +197,7 @@ dataset, cite this repository and the source listed for that dataset.
 | `goldshtein_bats/` | Goldshtein et al. (2024) data, [10.17632/fr48bmnhxj.1](https://doi.org/10.17632/fr48bmnhxj.1) | CC BY 4.0 | Goldshtein et al. (2024) *Science*, [10.1126/science.adn6269](https://doi.org/10.1126/science.adn6269) |
 | `periwinkles/` | Bambi's `periwinkles` dataset ([figshare file 34446077](https://ndownloader.figshare.com/files/34446077)), transcribed from Fisher (1993) Appendix B.20 | Published data table, redistributed as in Bambi | Fisher (1993) *Statistical Analysis of Circular Data*, Cambridge University Press; data supplied by A. Underwood and G. Chapman |
 | `black_bears/` | `data_output/occasions_cbind_Ursus_americanus_seasons.csv` in [FabiolaIannarilli/HMs_Activity](https://github.com/FabiolaIannarilli/HMs_Activity) at commit `1757b82`; archived with the paper's data at [10.13020/w1x9-3650](https://doi.org/10.13020/w1x9-3650) | CC BY 4.0 | Iannarilli et al. (2025) *J. Anim. Ecol.* 94:182, [10.1111/1365-2656.14213](https://doi.org/10.1111/1365-2656.14213) |
-| `fit_cache/`, `loio/` | Model fits and derived outputs produced for this repository | CC BY 4.0 | This repository |
+| `loio/` | Derived outputs produced for this repository (the model fits are in [`jgraving/unwrap-fits`](https://github.com/jgraving/unwrap-fits)) | CC BY 4.0 | This repository |
 
 ## How to cite
 
