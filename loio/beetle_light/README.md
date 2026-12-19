@@ -57,8 +57,9 @@ Baseline beetle 6 has k̂ 0.699, just under the threshold.
 - `loio_summary.json`: the PSIS and final tables, light − baseline, the refit
   record with its gate, the pinned-fit revision and hashes, the code commit,
   the machine and the timing.
-- `refit_light_without_beetle_7.nc`: posterior of the light model refitted
-  without beetle 7 (4 × 2000 draws).
+The refit posterior is `fit_cache/beetles_loio_refit_light_without_7.nc` in
+[jgraving/unwrap-fits](https://github.com/jgraving/unwrap-fits) (sha256
+`f16890962747c4ce0673fd75d11ccdaf63b7edb53f4a89f5383ec49f9d2e9000`).
 
 ## sha256
 
@@ -66,5 +67,4 @@ Baseline beetle 6 has k̂ 0.699, just under the threshold.
 0b11ddf063609aae17beaa3ad6d68dc312a3bd3fa5d3b965ede2f91490a90719  loio_baseline.csv
 ec050ab7838eeec24565abda57f7c57d5ef8893c1775d6068ecbd8b696e52862  loio_light.csv
 9a27473d58cb3518e5bb6fd8b2e68f986b48e2c6292cb2918d0829969a80fae0  loio_summary.json
-f16890962747c4ce0673fd75d11ccdaf63b7edb53f4a89f5383ec49f9d2e9000  refit_light_without_beetle_7.nc
 ```
