@@ -210,9 +210,12 @@ and BibTeX at <https://circularstats.org/unwrap/datasets/>.
 This repository:
 
 > Graving, J. M., Sayin, S., Costelloe, B. R., Goldshtein, A., and Foster,
-> J. J. unwrap-data: datasets and model fits for *Unwrapping Circular
+> J. J. unwrap-data: datasets for *Unwrapping Circular
 > Statistics with Bayesian Multilevel Models*.
 > <https://github.com/jgraving/unwrap-data>
+
+The model fits are cited separately, as
+[`jgraving/unwrap-fits`](https://github.com/jgraving/unwrap-fits).
 
 ## Notes
 
