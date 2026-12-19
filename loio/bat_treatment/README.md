@@ -43,7 +43,9 @@ No exact refits were needed.
   (4-level index), `n_steps`, `elpd`, `pareto_k`.
 - `loio_summary.json`: the table above, plus run settings and timing.
 - `gate_<coding>.json`: convergence gate of each fit.
-- `post_pooled.nc`, `post_null.nc`: latent posterior draws (4 × 4000).
+- The pooled and no-treatment posteriors (4 × 4000 draws) are in jgraving/unwrap-fits as
+  `fit_cache/bats_vmu_h2_pooled.nc` (sha256 055a0bdc…de2ddfbe) and
+  `fit_cache/bats_vmu_h2_null.nc` (sha256 b2be17d6…be17ce37); they were moved there from here.
 - `ll_<coding>.npy`: (4000, 67) marginal log-likelihood per draw and bat,
   draws ordered chain-major. Bats are in the CSV row order.
 
@@ -60,6 +62,4 @@ fa102b6cf234111adc008fa7735a32233a54d2358e77df0dda107ba3d382e97c  loio_full.csv
 c06d14c837bd339c71c7e9c9a9533ff470a721a7de77ac8a97541f637bdd3d8c  loio_null.csv
 ae68867a85fa8b33967f817162cb8bbf2ff77d7f6f505f137a85748732b0342a  loio_pooled.csv
 a6b5ea3850490b6488e8ebd3144ba3a3458364d54f5cf921361f518303a5318b  loio_summary.json
-b2be17d6f5ed42ea6a2bf1e1fcd5906b958bdb619eafba05f0d4876abe17ce37  post_null.nc
-055a0bdcbb17b51235b75e8d7870be699ac26e65a3c6ab998f086eb2de2ddfbe  post_pooled.nc
 ```
