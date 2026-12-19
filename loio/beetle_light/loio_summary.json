@@ -1,0 +1,80 @@
+{
+ "psis_table": [
+  {
+   "model": "Light (direction and concentration)",
+   "elpd": -180.49978741848847,
+   "se": 16.719766380948478,
+   "delta_elpd": 0.0,
+   "se_delta": 0.0,
+   "pareto_k_max": 0.7409877298161439,
+   "n_k_over_threshold": 1
+  },
+  {
+   "model": "Baseline (no light terms)",
+   "elpd": -271.69242299111875,
+   "se": 33.182362723521635,
+   "delta_elpd": -91.19263557263031,
+   "se_delta": 31.767138825350106,
+   "pareto_k_max": 0.6987214668664798,
+   "n_k_over_threshold": 0
+  }
+ ],
+ "final_table": [
+  {
+   "model": "Light (direction and concentration)",
+   "elpd": -180.54963442808926,
+   "se": 16.750191440197842,
+   "delta_elpd": 0.0,
+   "se_delta": 0.0,
+   "pareto_k_max": 0.7409877298161439,
+   "n_k_over_threshold": 1
+  },
+  {
+   "model": "Baseline (no light terms)",
+   "elpd": -271.69242299111875,
+   "se": 33.182362723521635,
+   "delta_elpd": -91.14278856302954,
+   "se_delta": 31.783980747453455,
+   "pareto_k_max": 0.6987214668664798,
+   "n_k_over_threshold": 0
+  }
+ ],
+ "light_minus_baseline": {
+  "elpd": 91.14278856302954,
+  "se": 31.783980747453455
+ },
+ "refits": [
+  {
+   "model": "light",
+   "beetle": "7",
+   "pareto_k": 0.7409877298161439,
+   "elpd_psis": -27.22060562796041,
+   "elpd_exact": -27.270452637561192,
+   "draws": 8000,
+   "attempt": 1,
+   "seconds": 108,
+   "gate": {
+    "divergences": 0,
+    "max_rhat": 1.0028691456580585,
+    "min_ess_bulk": 1151.8885406927593,
+    "min_ess_tail": 1426.2811038629804,
+    "n_parameters": 44,
+    "ok": true
+   }
+  }
+ ],
+ "threshold": 0.7,
+ "seed": 42,
+ "pinned_fits": {
+  "revision": "e1fb83f9ea854da8a16e40d826c28ee4bd782f61",
+  "sha256": {
+   "fit_cache/beetles_baseline_fit.meta.json": "c3f6412a9c094116938218402bd70efa5fd06d556c57f6692c5ae99e87794856",
+   "fit_cache/beetles_baseline_fit.nc": "2c102e8721130b20365ad264f4fd164811689f2337b52d6c29455ff5267d383c",
+   "fit_cache/beetles_fit.meta.json": "51dbcdd857bd26f3e2dadfe90dac85633c2d4698e868cd07330d722f20bbd278",
+   "fit_cache/beetles_fit.nc": "f985f7e55f6a28ffb9d6ec544c624b03d8195b7447ec575a43a82351247bf5d1"
+  }
+ },
+ "unwrap_commit": "963422447e804fce2a21d530b9621042707b8a69",
+ "machine": "171",
+ "seconds": 231
+}
