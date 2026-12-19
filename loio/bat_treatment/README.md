@@ -1,6 +1,6 @@
-# PSIS leave-one-bat-out: bat vMU treatment codings
+# PSIS leave-one-individual-out (LOIO): bat vMU treatment codings
 
-Leave-one-bat-out (LOIO) cross-validation for the bat homing von Mises–uniform
+Leave-one-individual-out (LOIO) cross-validation for the bat homing von Mises–uniform
 (vMU) mixture in `unwrap/notebooks/bat_homing/bat_homing.ipynb`, fitted
 with three codings of treatment (67 bats, 13,573 steps):
 
@@ -24,7 +24,7 @@ by PSIS.
   n_t 61, Gauss–Hermite over direction with K_b 9), float64, thin 4, giving
   4000 draws. Checked on 64 draws × 67 bats: n_t 61 vs 101 is within 2.0e-3
   per draw. (3-D Gauss–Hermite with K 9 was off by up to 2.65 on bat 7588.)
-- Machine: kn-cb-c018, 2× NVIDIA RTX A5000. About 82–84 min per coding.
+- Machine: 180 (NVIDIA RTX A5000). About 82–84 min per coding.
 
 ## Results
 
