@@ -15,8 +15,9 @@ concentration, directed weight) are integrated over their population
 distributions, and the resulting (draws × 67) log-likelihood matrix is scored
 by PSIS.
 
-- Code: `jgraving/unwrap`, branch `bat-loio-treatment`, commit 320dbf3,
-  `scratch/bat_loio/` (`fit.py`, `loio.py`, `vmu_marginal.py`).
+- Code: `jgraving/unwrap`, `notebooks/bat_homing/loio/` (`fit.py`, `loio.py`,
+  `vmu_marginal.py`), merged to `main` in jgraving/unwrap#552 unchanged from
+  the commit that made these files.
 - Fits: PyMC NUTS, 4 chains × (2000 tune + 4000 draws), target_accept 0.9,
   seed 123. Gate: 0 divergences, R-hat ≤ 1.01, bulk and tail ESS ≥ 400 on
   every latent parameter (`gate_*.json`; all pass).
