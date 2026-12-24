@@ -29,8 +29,9 @@ annotation) is in the `unwrap` repo and in
 
 ## `density_order/` — locust density/order data
 
-Raw tracking data from the density-order experiment, as parquets switched
-from the original tracking-export format (no further raw form exists).
+Tracking data from the density-order experiment, as parquets switched from
+the original tracking-export format. The raw recordings are on Zenodo (see
+"Sources and attribution").
 Files are size-capped parts, not logical units — read them all:
 
 ```python
@@ -39,10 +40,15 @@ files = sorted(glob.glob("density_order/*.parquet"))
 df = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
 ```
 
-- Columns: `X` (float64), `Y` (float64), `fname` (str), `loss` (float),
+- Columns: `X` (float64), `Y` (float64), `fname` (str), `loss` (float;
+  share of the recording's frames that were dropped),
   `order` (float; local orientation order parameter), `density` (float;
   local neighbour density), `groups` (int; trial grouping).
-- 107 files, 53,226,544 rows in total.
+- 111 files, 55,226,544 rows and 486 recordings in total.
+- `XY_part_00010.parquet` to `XY_part_00013.parquet` were missing from the
+  first version of this dataset. They were rebuilt from the raw recordings in
+  `VR_DensityOrder_Part1.zip` and hold 16 recordings from September 1 and 2,
+  2022, plus the missing stretches of `20220901_1132` and `20220902_1324`.
 
 ## `beetle_security_light/` — beetle security-light preference data
 
