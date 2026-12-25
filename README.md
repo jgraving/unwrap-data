@@ -72,10 +72,11 @@ flights (observations) 066, 074, 083 and 088 (the input to
   (300-frame mean direction per track and condition):
   `Track` str, `Observation` str, `Condition` ordered str
   {`pre-approach`, `post-approach`}, `HeadingRadians` float64,
-  `PostStimulus` int. 5,417 rows (observation088, all tracks with both
-  conditions).
-  This is an *exported view* of the raw data below — it can be reproduced
-  exactly from `zebra_bearings/raw/`.
+  `PostStimulus` int. 5,435 rows (observation088, all tracks with both
+  conditions), split at the flight's approach frame (72,703).
+  This is an *exported view* of the raw data below. It is reproduced from
+  `zebra_bearings/raw/` by `tools/label_zebra_approach.py` in the `unwrap`
+  repo.
 - `zebra_bearings/raw/*.parquet` — the raw per-frame bearings, one file per
   Grevy's zebra track (59 files across the four flights, 3,897,536 frames). Columns:
   `observation` (str), `track_number` (str), `frame` (int),
@@ -84,16 +85,19 @@ flights (observations) 066, 074, 083 and 088 (the input to
   original ordering). Split losslessly from `zebra_bearings.csv`; the files
   reassemble to exactly the original 3,897,536 rows.
 
-  Note on `pre_scare`: in the raw files this flag flips at frame **53,903 for
-  every observation**, which is `observation053`'s scare frame; the converter
-  in the original `zebra_bearings.ipynb` looked up
-  `scares[scares.observation == 'observation053']['scare_frame'][0]` inside
-  the per-observation loop, so one row was used for all. The correct
-  per-observation frames are in `scare_frames.csv` (066: 61,459; 074: 69,710;
-  083: 75,405; 088: 72,703); analyses should take the cutoff from there per
-  observation. `zebra_bearings.csv` carries the same flag, and
-  `zebra_bearings_blocks.parquet`'s `PostStimulus` inherited the mistake
-  (088 blocks split at 53,903, not 72,703). The raw files are kept as-is.
+  `pre_scare` is true for the frames before the flight's own approach frame
+  in `scare_frames.csv` (066: 61,459; 074: 69,710; 083: 75,405; 088: 72,703).
+
+  **Corrected in December 2026.** Earlier versions of these files used the
+  approach frame of `observation053` (53,903) for every flight, so 667,757
+  frames (17%) from between that frame and the flight's own approach were
+  labelled as after the approach. The same mistake was in `Condition` and
+  `PostStimulus` of `zebra_bearings_blocks.parquet`, which had 5,417 rows.
+  If you downloaded the data before then, download these files again. Only
+  the labels changed: the frames, bearings and row order are the same, and
+  the original `zebra_bearings.csv`, which is not in this repository, still
+  has the wrong flag. The analyses in `unwrap` read the approach frames from
+  `scare_frames.csv` and were not affected.
 - `zebra_bearings/postures/observationXXX-i.parquet` — animal positions
   (UTM 37N meters) for the 59 Grevy's zebra tracks of flights 066, 074, 083
   and 088, one file per track (`frame`, `track_number`, `kp0_x`, `kp0_y`).
