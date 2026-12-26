@@ -183,12 +183,18 @@ this repository to the data. The history here is unchanged, so every fit stays
 available at the commits that `jgraving/unwrap` pins, and `unwrap.pinned`
 downloads fits from unwrap-fits first.
 
-## `loio/` — leave-one-individual-out CV
+## `loio/` — superseded leave-one-individual-out scores
 
-`loio/locust_density_order/` holds the exact leave-one-animal-out expected log
-predictive density for each of the five locust density/order specifications
-(one CSV per specification, 444 refits each). Its `README.md` describes the
-model, sampler and convergence gates.
+These tables are from earlier models and are kept for the record. No current
+figure or notebook uses them. The scores in use are in
+[`jgraving/unwrap-fits`](https://github.com/jgraving/unwrap-fits). Each folder's
+`README.md` says what has changed.
+
+- `loio/bat_treatment/` — three treatment codings of the bat model.
+- `loio/beetle_light/` — two beetle models. `light` there means the additive
+  model, not the model that is called `light` now.
+- `loio/locust_density_order/` — five locust density/order models, with 444
+  refits each.
 
 ## Sources and attribution
 

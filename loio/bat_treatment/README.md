@@ -1,5 +1,11 @@
 # PSIS leave-one-individual-out (LOIO): bat vMU treatment codings
 
+**Superseded.** These scores are from fits with an earlier prior on how much the
+bats' directions differ, on 13,573 steps. The current tables and fits are in
+[jgraving/unwrap-fits](https://github.com/jgraving/unwrap-fits)
+(`loio/bat_treatment/` and `fit_cache/bats_vmu_h2*`). The code is now in
+`notebooks/bat_homing/checks/treatment_loio/`.
+
 Leave-one-individual-out (LOIO) cross-validation for the bat homing von Mises–uniform
 (vMU) mixture in `unwrap/notebooks/bat_homing/bat_homing.ipynb`, fitted
 with three codings of treatment (67 bats, 13,573 steps):

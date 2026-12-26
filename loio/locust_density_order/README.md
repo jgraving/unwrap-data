@@ -1,5 +1,11 @@
 # Exact leave-one-animal-out CV: locust density/order hierarchical model
 
+**Superseded.** These scores are for an earlier model, on steps of 6 body lengths
+and without the four data files added in December 2026 (444 locusts). The study now
+uses 454 locusts and a mean direction for each locust. The current scores are in
+`loio/locust_density/` in
+[jgraving/unwrap-fits](https://github.com/jgraving/unwrap-fits).
+
 Pointwise expected log predictive density for each animal (recording),
 computed by refitting the hierarchical von Mises model in
 `unwrap/notebooks/locust_density_order.ipynb` once per held-out animal

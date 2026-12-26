@@ -1,5 +1,13 @@
 # Leave-one-individual-out (LOIO): beetle light-pollution models
 
+**Superseded.** The current tables, for all four beetle models, are
+`fit_cache/beetles_loio_{light,pooled,additive,baseline}.csv` in
+[jgraving/unwrap-fits](https://github.com/jgraving/unwrap-fits). The names have
+changed: `light` below is the model with separate effects of light on direction
+and concentration, which the current tables call `additive`. In them, `light` is
+another model. The Pareto k̂ values here did not account for autocorrelation of
+the posterior draws.
+
 Leave-one-individual-out (LOIO) cross-validation for the two models in
 `unwrap/notebooks/beetle_light_pollution/` (10 beetles, 196 exits):
 
