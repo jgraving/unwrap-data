@@ -183,18 +183,11 @@ this repository to the data. The history here is unchanged, so every fit stays
 available at the commits that `jgraving/unwrap` pins, and `unwrap.pinned`
 downloads fits from unwrap-fits first.
 
-## `loio/` — superseded leave-one-individual-out scores
+## Superseded scores
 
-These tables are from earlier models and are kept for the record. No current
-figure or notebook uses them. The scores in use are in
-[`jgraving/unwrap-fits`](https://github.com/jgraving/unwrap-fits). Each folder's
-`README.md` says what has changed.
-
-- `loio/bat_treatment/` — three treatment codings of the bat model.
-- `loio/beetle_light/` — two beetle models. `light` there means the additive
-  model, not the model that is called `light` now.
-- `loio/locust_density_order/` — five locust density/order models, with 444
-  refits each.
+Leave-one-individual-out scores of earlier models were in `loio/` until December
+2026. They stay in the history of this repository, at commit `60e61c7`. The scores
+in use are in [`jgraving/unwrap-fits`](https://github.com/jgraving/unwrap-fits).
 
 ## Sources and attribution
 
@@ -213,7 +206,6 @@ dataset, cite this repository and the source listed for that dataset.
 | `goldshtein_bats/` | Goldshtein et al. (2024) data, [10.17632/fr48bmnhxj.1](https://doi.org/10.17632/fr48bmnhxj.1) | CC BY 4.0 | Goldshtein et al. (2024) *Science*, [10.1126/science.adn6269](https://doi.org/10.1126/science.adn6269) |
 | `periwinkles/` | Bambi's `periwinkles` dataset ([figshare file 34446077](https://ndownloader.figshare.com/files/34446077)), transcribed from Fisher (1993) Appendix B.20 | Published data table, redistributed as in Bambi | Fisher (1993) *Statistical Analysis of Circular Data*, Cambridge University Press; data supplied by A. Underwood and G. Chapman |
 | `black_bears/` | `data_output/occasions_cbind_Ursus_americanus_seasons.csv` in [FabiolaIannarilli/HMs_Activity](https://github.com/FabiolaIannarilli/HMs_Activity) at commit `1757b82`; archived with the paper's data at [10.13020/w1x9-3650](https://doi.org/10.13020/w1x9-3650) | CC BY 4.0 | Iannarilli et al. (2025) *J. Anim. Ecol.* 94:182, [10.1111/1365-2656.14213](https://doi.org/10.1111/1365-2656.14213) |
-| `loio/` | Derived outputs produced for this repository (the model fits are in [`jgraving/unwrap-fits`](https://github.com/jgraving/unwrap-fits)) | CC BY 4.0 | This repository |
 
 ## How to cite
 
