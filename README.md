@@ -9,7 +9,28 @@ only the parts you actually need. The `unwrap.datasets` loaders (Python) and
 The two locust experiments were conducted at different times by different
 people; their data live in separate directories and are unrelated.
 
-## `directional/` — locust directional-preference data
+## Folder names
+
+Each folder has the name of its example in
+[`jgraving/unwrap`](https://github.com/jgraving/unwrap). In December 2026 the
+folders were renamed. Only the paths changed, not the contents of the files:
+
+| Folder | Former name |
+|---|---|
+| `bat_homing/` | `goldshtein_bats/` |
+| `bear_activity/` | `black_bears/` |
+| `beetle_light_pollution/` | `beetle_security_light/` |
+| `locust_decision/` | `directional/` |
+| `locust_marching/` | `density_order/` |
+| `periwinkle_rotation/` | `periwinkles/` |
+| `zebra_group_escape/` | `zebra_bearings/` |
+| `zebra_group_escape/callouts/` | `zebra_panel_a/` |
+
+The `unwrap` loaders read both names since version 0.1.0. Commits from
+before the change, up to `ea092e3`, keep the former names. If you have an older version of
+`unwrap-circular`, update it.
+
+## `locust_decision/` — locust directional-preference data
 
 Per-individual raw tracking data from the Sayin et al. (2025) VR directional
 experiment. Each file is one locust's full trajectory.
@@ -32,7 +53,7 @@ Downstream preprocessing (rediscretization to fixed step length, direction
 annotation) is in the `unwrap` repo and in
 `jgraving/sayin_locust_mixture_model`.
 
-## `density_order/` — locust density/order data
+## `locust_marching/` — locust density/order data
 
 Tracking data from the density-order experiment, as parquets switched from
 the original tracking-export format. The raw recordings are on Zenodo (see
@@ -41,7 +62,7 @@ Files are size-capped parts, not logical units — read them all:
 
 ```python
 import glob, pandas as pd
-files = sorted(glob.glob("density_order/*.parquet"))
+files = sorted(glob.glob("locust_marching/*.parquet"))
 df = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
 ```
 
@@ -55,34 +76,34 @@ df = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
   `VR_DensityOrder_Part1.zip` and hold 16 recordings from September 1 and 2,
   2022, plus the missing stretches of `20220901_1132` and `20220902_1324`.
 
-## `beetle_security_light/` — beetle security-light preference data
+## `beetle_light_pollution/` — beetle security-light preference data
 
 Beetles' heading in a light-on vs. light-off apparatus, from the 2019
 security-light experiment. Single tab-separated file (one row per beetle,
 trial, and stimulus presentation):
 
-- `beetle_security_light/SecurityLightBergsig.txt`
+- `beetle_light_pollution/SecurityLightBergsig.txt`
   (`Experiment`, `Beetle`, `Trial`, `Heading` in degrees).
 
 The `unwrap/notebooks/beetle_light_pollution/` notebook loads it, converts headings to radians,
 and refits a circular mixture model of light preference per beetle.
 
-## `zebra_bearings/` — zebra escape-bearings data
+## `zebra_group_escape/` — zebra escape-bearings data
 
 Grevy's zebra positions and bearings before and after a drone approach, for
 flights (observations) 066, 074, 083 and 088 (the input to
 `unwrap/notebooks/zebra_group_escape/`):
 
-- `zebra_bearings/zebra_bearings_blocks.parquet` — preprocessed block bearings
+- `zebra_group_escape/zebra_bearings_blocks.parquet` — preprocessed block bearings
   (300-frame mean direction per track and condition):
   `Track` str, `Observation` str, `Condition` ordered str
   {`pre-approach`, `post-approach`}, `HeadingRadians` float64,
   `PostStimulus` int. 5,435 rows (observation088, all tracks with both
   conditions), split at the flight's approach frame (72,703).
   This is an *exported view* of the raw data below. It is reproduced from
-  `zebra_bearings/raw/` by `tools/label_zebra_approach.py` in the `unwrap`
+  `zebra_group_escape/raw/` by `tools/label_zebra_approach.py` in the `unwrap`
   repo.
-- `zebra_bearings/raw/*.parquet` — the raw per-frame bearings, one file per
+- `zebra_group_escape/raw/*.parquet` — the raw per-frame bearings, one file per
   Grevy's zebra track (59 files across the four flights, 3,897,536 frames). Columns:
   `observation` (str), `track_number` (str), `frame` (int),
   `compass_bearing` (float, degrees), `pre_scare` (bool), `row_index` (int,
@@ -103,24 +124,24 @@ flights (observations) 066, 074, 083 and 088 (the input to
   the original `zebra_bearings.csv`, which is not in this repository, still
   has the wrong flag. The analyses in `unwrap` read the approach frames from
   `scare_frames.csv` and were not affected.
-- `zebra_bearings/postures/observationXXX-i.parquet` — animal positions
+- `zebra_group_escape/postures/observationXXX-i.parquet` — animal positions
   (UTM 37N meters) for the 59 Grevy's zebra tracks of flights 066, 074, 083
   and 088, one file per track (`frame`, `track_number`, `kp0_x`, `kp0_y`).
   Keypoint 0 is the animal centre, i.e. its trajectory. Track names match
   `raw/` and `spp_ids.csv` (`observationXXX-i` is track index `i`).
   Exported from the original posture arrays by
   `tools/prepare_zebra_map_data.py` in the `unwrap` repo.
-- `zebra_panel_a/postures_observation088.parquet` — full posture keypoints
+- `zebra_group_escape/callouts/postures_observation088.parquet` — full posture keypoints
   (`frame`, `track_number`, `kp0_x..kp9_y`, UTM 37N meters) for the 18
   tracks of `observation088`, limited to the frames drawn in the escape-map
   figure's two callouts and its step panel (frames 13,052–13,159, i.e.
   13,100 ± 48 plus the focal step to 13,159, and 76,470 ± 48; 3,690 rows).
   Keypoints 8 (rump) and 3 (shoulder) are the body axis whose bearings are
   in `raw/`.
-- `zebra_panel_a/088-5_f13100.jpg`, `088-5_f76470.jpg` and `extents.json` —
+- `zebra_group_escape/callouts/088-5_f13100.jpg`, `088-5_f76470.jpg` and `extents.json` —
   the two cropped drone video frames drawn in the escape-map figure's callouts,
   with their map extents.
-- `zebra_bearings/mosaic/manifest.json` + `tile_{000..007}.png` — a
+- `zebra_group_escape/mosaic/manifest.json` + `tile_{000..007}.png` — a
   native-resolution (0.02707 m/px), lossless RGBA crop of the aerial
   orthomosaic `riverside4_5_11_merge_transparent_mosaic_group1.tif`
   (38645x44856 px, UTM 37N, EPSG:32637) covering the escape-map panel
@@ -128,13 +149,13 @@ flights (observations) 066, 074, 083 and 088 (the input to
   the extent, CRS and per-tile row offsets in the manifest so the loader can
   stitch (and window) without GDAL. Each PNG decodes to exactly the pixels
   written (verified). Produced by `tools/prepare_zebra_map_data.py`.
-- `zebra_bearings/scare_frames.csv` / `zebra_bearings/spp_ids.csv` — the two
+- `zebra_group_escape/scare_frames.csv` / `zebra_group_escape/spp_ids.csv` — the two
   original metadata side-files (stimulus frame per observation; species per
   track) that the bearing preprocessing consumed. The processed `pre_scare`
   / condition columns already encode their effect; these are kept for
   provenance and to re-derive bearings from postures.
 
-## `goldshtein_bats/` — bat homing-tracking data
+## `bat_homing/` — bat homing-tracking data
 
 Raw data for `unwrap/notebooks/bat_homing/` — post-localization homing
 tracks of wild bats between their roost and a distant feeding site, with
@@ -142,11 +163,11 @@ each track tagged with a destination (roost vs lake). Columns are in the
 original tracking-export layout; see the notebook for the coordinate
 transform to web-mercator.
 
-- `goldshtein_bats/dataAll_trackDest.xls` — the main input: raw
+- `bat_homing/dataAll_trackDest.xls` — the main input: raw
   post-localization tracking tracks with a per-track destination
   (read via `pd.read_excel`).
-- `goldshtein_bats/all_bats_info.xls` — per-bat metadata table.
-- `goldshtein_bats/agamon_hula_lake_outline.geojson` — shoreline polygon
+- `bat_homing/all_bats_info.xls` — per-bat metadata table.
+- `bat_homing/agamon_hula_lake_outline.geojson` — shoreline polygon
   of the Agamon (Hula) lake used as the natural-homing destination. It is
   not from the Goldshtein et al. (2024) archive. It matches the lake's outline
   in [OpenStreetMap](https://www.openstreetmap.org), so credit
@@ -154,26 +175,26 @@ transform to web-mercator.
   the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
   (ODbL).
 
-## `periwinkles/` — blue periwinkle heading and distance data
+## `periwinkle_rotation/` — blue periwinkle heading and distance data
 
 Headings and distances moved by 31 small blue periwinkles (*Nodilittorina
 unifasciata*) after they were transplanted downshore from the height at which
 they normally live (Fisher 1993, Appendix B.20; data supplied by A. Underwood
 and G. Chapman). Input to `unwrap/notebooks/periwinkle_rotation/`.
 
-- `periwinkles/periwinkles.csv` — `distance` and `direction` (radians), one
+- `periwinkle_rotation/periwinkles.csv` — `distance` and `direction` (radians), one
   row per animal. Byte-identical to Bambi's `bmb.load_data("periwinkles")`
   file (figshare file 34446077, SHA-256 `50da9791...923a`), copied here so
   the analysis no longer fetches it unpinned.
 
-## `black_bears/` — American black bear camera-trap occasions
+## `bear_activity/` — American black bear camera-trap occasions
 
 Hourly camera-trap detections of American black bears (*Ursus americanus*)
 at 100 sites in northern Minnesota, springs and falls of 2016 to 2018, from
 Iannarilli, Gerber, Erb and Fieberg (2025). Input to
-`unwrap/notebooks/periodic_not_circular.ipynb` (Python and R).
+`unwrap/notebooks/bear_activity/` (Python and R).
 
-- `black_bears/occasions_cbind_Ursus_americanus_seasons.csv` — the authors'
+- `bear_activity/occasions_cbind_Ursus_americanus_seasons.csv` — the authors'
   own occasion table (their Tutorial 5): one row per site (`Site`), hour of
   the day (`Time`, 0-23) and season (`Season`, `S` or `F`), with the number
   of one-hour occasions with a bear (`success`) and without one (`failure`).
@@ -203,7 +224,7 @@ in use are in [`jgraving/unwrap-fits`](https://github.com/jgraving/unwrap-fits).
 
 The data in this repository are licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (see `LICENSE`),
-except `goldshtein_bats/agamon_hula_lake_outline.geojson`, which is under the
+except `bat_homing/agamon_hula_lake_outline.geojson`, which is under the
 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 The files are reformatted (split, converted to Parquet, or cropped) from the
 sources below, as described in each dataset's section above. If you use a
@@ -211,14 +232,14 @@ dataset, cite this repository and the source listed for that dataset.
 
 | Directory | Source data | Source license | Cite |
 |---|---|---|---|
-| `directional/` | `VR_TwoBands_8cm.zip`, `VR_TwoBands_50cm.zip` in [10.5281/zenodo.14354634](https://doi.org/10.5281/zenodo.14354634) | CC BY 4.0 | Sayin et al. (2025) *Science* 387:995, [10.1126/science.adq7832](https://doi.org/10.1126/science.adq7832) |
-| `density_order/` | `VR_DensityOrder_Part1.zip` to `Part3.zip` in the Sayin et al. (2025) Zenodo main record, [10.5281/zenodo.14353283](https://doi.org/10.5281/zenodo.14353283), and `VR_DensityOrder_Part4.zip` in its Subrepository1, [10.5281/zenodo.14354634](https://doi.org/10.5281/zenodo.14354634) | CC BY 4.0 | Sayin et al. (2025), as above |
-| `beetle_security_light/` | `Behaviour/SecurityLightBergsig.txt` in [JJFosterLab/light-pollution](https://github.com/JJFosterLab/light-pollution), shared by the authors | Released here under CC BY 4.0 by the authors | Foster et al. (2021) *Curr. Biol.*, [10.1016/j.cub.2021.06.038](https://doi.org/10.1016/j.cub.2021.06.038) |
-| `zebra_bearings/` | Bearings, positions, callout postures and mosaic crop for flights 066, 074, 083 and 088, collected by Blair R. Costelloe and the HerdHover project at Mpala Conservancy, Kenya, and released here for the first time with permission. observation088's trajectories and orthomosaic are also published in Koger et al. (2023) data, [10.17617/3.emrzgh](https://doi.org/10.17617/3.emrzgh) (CC0 1.0). | CC BY 4.0 (this repository) | This repository, Blair R. Costelloe and the HerdHover project; Koger et al. (2023) *J. Anim. Ecol.*, [10.1111/1365-2656.13904](https://doi.org/10.1111/1365-2656.13904), for observation088 |
-| `goldshtein_bats/*.xls` | Goldshtein et al. (2024) data, [10.17632/fr48bmnhxj.1](https://doi.org/10.17632/fr48bmnhxj.1) | CC BY 4.0 | Goldshtein et al. (2024) *Science*, [10.1126/science.adn6269](https://doi.org/10.1126/science.adn6269) |
-| `goldshtein_bats/agamon_hula_lake_outline.geojson` | Outline of the lake in [OpenStreetMap](https://www.openstreetmap.org/copyright) | ODbL 1.0 | © OpenStreetMap contributors, <https://www.openstreetmap.org/copyright> |
-| `periwinkles/` | Bambi's `periwinkles` dataset ([figshare file 34446077](https://ndownloader.figshare.com/files/34446077)), transcribed from Fisher (1993) Appendix B.20 | Published data table, redistributed as in Bambi | Fisher (1993) *Statistical Analysis of Circular Data*, Cambridge University Press; data supplied by A. Underwood and G. Chapman |
-| `black_bears/` | `data_output/occasions_cbind_Ursus_americanus_seasons.csv` in [FabiolaIannarilli/HMs_Activity](https://github.com/FabiolaIannarilli/HMs_Activity) at commit `1757b82`; archived with the paper's data at [10.13020/w1x9-3650](https://doi.org/10.13020/w1x9-3650) | CC BY 4.0 | Iannarilli et al. (2025) *J. Anim. Ecol.* 94:182, [10.1111/1365-2656.14213](https://doi.org/10.1111/1365-2656.14213) |
+| `locust_decision/` | `VR_TwoBands_8cm.zip`, `VR_TwoBands_50cm.zip` in [10.5281/zenodo.14354634](https://doi.org/10.5281/zenodo.14354634) | CC BY 4.0 | Sayin et al. (2025) *Science* 387:995, [10.1126/science.adq7832](https://doi.org/10.1126/science.adq7832) |
+| `locust_marching/` | `VR_DensityOrder_Part1.zip` to `Part3.zip` in the Sayin et al. (2025) Zenodo main record, [10.5281/zenodo.14353283](https://doi.org/10.5281/zenodo.14353283), and `VR_DensityOrder_Part4.zip` in its Subrepository1, [10.5281/zenodo.14354634](https://doi.org/10.5281/zenodo.14354634) | CC BY 4.0 | Sayin et al. (2025), as above |
+| `beetle_light_pollution/` | `Behaviour/SecurityLightBergsig.txt` in [JJFosterLab/light-pollution](https://github.com/JJFosterLab/light-pollution), shared by the authors | Released here under CC BY 4.0 by the authors | Foster et al. (2021) *Curr. Biol.*, [10.1016/j.cub.2021.06.038](https://doi.org/10.1016/j.cub.2021.06.038) |
+| `zebra_group_escape/` | Bearings, positions, callout postures and mosaic crop for flights 066, 074, 083 and 088, collected by Blair R. Costelloe and the HerdHover project at Mpala Conservancy, Kenya, and released here for the first time with permission. observation088's trajectories and orthomosaic are also published in Koger et al. (2023) data, [10.17617/3.emrzgh](https://doi.org/10.17617/3.emrzgh) (CC0 1.0). | CC BY 4.0 (this repository) | This repository, Blair R. Costelloe and the HerdHover project; Koger et al. (2023) *J. Anim. Ecol.*, [10.1111/1365-2656.13904](https://doi.org/10.1111/1365-2656.13904), for observation088 |
+| `bat_homing/*.xls` | Goldshtein et al. (2024) data, [10.17632/fr48bmnhxj.1](https://doi.org/10.17632/fr48bmnhxj.1) | CC BY 4.0 | Goldshtein et al. (2024) *Science*, [10.1126/science.adn6269](https://doi.org/10.1126/science.adn6269) |
+| `bat_homing/agamon_hula_lake_outline.geojson` | Outline of the lake in [OpenStreetMap](https://www.openstreetmap.org/copyright) | ODbL 1.0 | © OpenStreetMap contributors, <https://www.openstreetmap.org/copyright> |
+| `periwinkle_rotation/` | Bambi's `periwinkles` dataset ([figshare file 34446077](https://ndownloader.figshare.com/files/34446077)), transcribed from Fisher (1993) Appendix B.20 | Published data table, redistributed as in Bambi | Fisher (1993) *Statistical Analysis of Circular Data*, Cambridge University Press; data supplied by A. Underwood and G. Chapman |
+| `bear_activity/` | `data_output/occasions_cbind_Ursus_americanus_seasons.csv` in [FabiolaIannarilli/HMs_Activity](https://github.com/FabiolaIannarilli/HMs_Activity) at commit `1757b82`; archived with the paper's data at [10.13020/w1x9-3650](https://doi.org/10.13020/w1x9-3650) | CC BY 4.0 | Iannarilli et al. (2025) *J. Anim. Ecol.* 94:182, [10.1111/1365-2656.14213](https://doi.org/10.1111/1365-2656.14213) |
 
 ## How to cite
 
