@@ -142,7 +142,12 @@ transform to web-mercator.
   (read via `pd.read_excel`).
 - `goldshtein_bats/all_bats_info.xls` — per-bat metadata table.
 - `goldshtein_bats/agamon_hula_lake_outline.geojson` — shoreline polygon
-  of the Agamon (Hula) lake used as the natural-homing destination.
+  of the Agamon (Hula) lake used as the natural-homing destination. It is
+  not from the Goldshtein et al. (2024) archive. It matches the lake's outline
+  in [OpenStreetMap](https://www.openstreetmap.org), so credit
+  "© OpenStreetMap contributors". Unlike the other files, it is available under
+  the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+  (ODbL).
 
 ## `periwinkles/` — blue periwinkle heading and distance data
 
@@ -192,7 +197,9 @@ in use are in [`jgraving/unwrap-fits`](https://github.com/jgraving/unwrap-fits).
 ## Sources and attribution
 
 The data in this repository are licensed under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (see `LICENSE`).
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (see `LICENSE`),
+except `goldshtein_bats/agamon_hula_lake_outline.geojson`, which is under the
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 The files are reformatted (split, converted to Parquet, or cropped) from the
 sources below, as described in each dataset's section above. If you use a
 dataset, cite this repository and the source listed for that dataset.
@@ -203,7 +210,8 @@ dataset, cite this repository and the source listed for that dataset.
 | `density_order/` | `VR_DensityOrder_Part1.zip` to `Part3.zip` in the Sayin et al. (2025) Zenodo main record, [10.5281/zenodo.14353283](https://doi.org/10.5281/zenodo.14353283), and `VR_DensityOrder_Part4.zip` in its Subrepository1, [10.5281/zenodo.14354634](https://doi.org/10.5281/zenodo.14354634) | CC BY 4.0 | Sayin et al. (2025), as above |
 | `beetle_security_light/` | `Behaviour/SecurityLightBergsig.txt` in [JJFosterLab/light-pollution](https://github.com/JJFosterLab/light-pollution), shared by the authors | Released here under CC BY 4.0 by the authors | Foster et al. (2021) *Curr. Biol.*, [10.1016/j.cub.2021.06.038](https://doi.org/10.1016/j.cub.2021.06.038) |
 | `zebra_bearings/` | Bearings, positions, callout postures and mosaic crop for flights 066, 074, 083 and 088, collected by Blair R. Costelloe and the HerdHover project at Mpala Conservancy, Kenya, and released here for the first time with permission. observation088's trajectories and orthomosaic are also published in Koger et al. (2023) data, [10.17617/3.emrzgh](https://doi.org/10.17617/3.emrzgh) (CC0 1.0). | CC BY 4.0 (this repository) | This repository, Blair R. Costelloe and the HerdHover project; Koger et al. (2023) *J. Anim. Ecol.*, [10.1111/1365-2656.13904](https://doi.org/10.1111/1365-2656.13904), for observation088 |
-| `goldshtein_bats/` | Goldshtein et al. (2024) data, [10.17632/fr48bmnhxj.1](https://doi.org/10.17632/fr48bmnhxj.1) | CC BY 4.0 | Goldshtein et al. (2024) *Science*, [10.1126/science.adn6269](https://doi.org/10.1126/science.adn6269) |
+| `goldshtein_bats/*.xls` | Goldshtein et al. (2024) data, [10.17632/fr48bmnhxj.1](https://doi.org/10.17632/fr48bmnhxj.1) | CC BY 4.0 | Goldshtein et al. (2024) *Science*, [10.1126/science.adn6269](https://doi.org/10.1126/science.adn6269) |
+| `goldshtein_bats/agamon_hula_lake_outline.geojson` | Outline of the lake in [OpenStreetMap](https://www.openstreetmap.org/copyright) | ODbL 1.0 | © OpenStreetMap contributors, <https://www.openstreetmap.org/copyright> |
 | `periwinkles/` | Bambi's `periwinkles` dataset ([figshare file 34446077](https://ndownloader.figshare.com/files/34446077)), transcribed from Fisher (1993) Appendix B.20 | Published data table, redistributed as in Bambi | Fisher (1993) *Statistical Analysis of Circular Data*, Cambridge University Press; data supplied by A. Underwood and G. Chapman |
 | `black_bears/` | `data_output/occasions_cbind_Ursus_americanus_seasons.csv` in [FabiolaIannarilli/HMs_Activity](https://github.com/FabiolaIannarilli/HMs_Activity) at commit `1757b82`; archived with the paper's data at [10.13020/w1x9-3650](https://doi.org/10.13020/w1x9-3650) | CC BY 4.0 | Iannarilli et al. (2025) *J. Anim. Ecol.* 94:182, [10.1111/1365-2656.14213](https://doi.org/10.1111/1365-2656.14213) |
 

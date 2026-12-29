@@ -11,3 +11,9 @@ and the source dataset and publication for each dataset you use, as listed
 in README.md.
 
 Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Exception: goldshtein_bats/agamon_hula_lake_outline.geojson contains
+information from OpenStreetMap (© OpenStreetMap contributors,
+https://www.openstreetmap.org/copyright). It is made available under the
+Open Database License 1.0 (ODbL):
+https://opendatacommons.org/licenses/odbl/1-0/
