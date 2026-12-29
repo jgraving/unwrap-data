@@ -18,6 +18,11 @@ experiment. Each file is one locust's full trajectory.
   `XY_raw_50cm__*.parquet`) and `XY_raw_8cm_.h5` (22 animals,
   `XY_raw_8cm__*.parquet`) tables. The split files reassemble to exactly
   the original 6,247,337 rows.
+- `XY_raw_8cm__20240127_1735.parquet` is **not in the Zenodo archive** (see
+  "Sources and attribution"). It comes from the version of the 8 cm table that
+  Sercan Sayin shared before the archive was published. It is about 5 minutes
+  long, compared with 20 minutes for a full recording. The other 53 recordings
+  match the archive.
 - Columns: `X` (float64), `Y` (float64), `fname` (str, the animal/trip id
   also encoded in the filename).
 - The original `.h5` files are >100 MB each (git limit); these per-animal
