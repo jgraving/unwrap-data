@@ -26,9 +26,9 @@ folders were renamed. Only the paths changed, not the contents of the files:
 | `zebra_group_escape/` | `zebra_bearings/` |
 | `zebra_group_escape/callouts/` | `zebra_panel_a/` |
 
-The `unwrap` loaders read both names since the version after 0.0.1. Commits from
-before the change, up to `ea092e3`, keep the former names. If you have `unwrap-circular`
-0.0.1, update it.
+The `unwrap` loaders read both names since version 0.1.0. Commits from
+before the change, up to `ea092e3`, keep the former names. If you have an older version of
+`unwrap-circular`, update it.
 
 ## `locust_decision/` — locust directional-preference data
 
