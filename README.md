@@ -177,9 +177,9 @@ transform to web-mercator.
 
 ## `periwinkle_rotation/` — blue periwinkle heading and distance data
 
-Headings and distances moved by 31 small blue periwinkles (*Nodilittorina
-unifasciata*) after they were transplanted downshore from the height at which
-they normally live (Fisher 1993, Appendix B.20; data supplied by A. Underwood
+Headings and distances moved by 31 small blue periwinkles (*Austrolittorina
+unifasciata*, formerly *Nodilittorina unifasciata*) after they were transplanted
+downshore from the height at which they normally live (Fisher 1993, Appendix B.20; data supplied by A. Underwood
 and G. Chapman). Input to `unwrap/notebooks/periwinkle_rotation/`.
 
 - `periwinkle_rotation/periwinkles.csv` — `distance` and `direction` (radians), one
