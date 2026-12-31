@@ -174,6 +174,11 @@ transform to web-mercator.
   "© OpenStreetMap contributors". Unlike the other files, it is available under
   the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
   (ODbL).
+- `bat_homing/bat_homing_steps.csv` — calculated from the three files above, for
+  the MATLAB version of the example: the 13,573 steps of 20 m that the Python
+  example fits, from 67 bats. `individual` is the bat's tag, `treatment` its
+  treatment, and `heading` the bearing of the step in radians, clockwise from
+  the direction to the goal (the roost or the lake), rounded to four decimals.
 
 ## `periwinkle_rotation/` — blue periwinkle heading and distance data
 
@@ -237,6 +242,7 @@ dataset, cite this repository and the source listed for that dataset.
 | `beetle_light_pollution/` | `Behaviour/SecurityLightBergsig.txt` in [JJFosterLab/light-pollution](https://github.com/JJFosterLab/light-pollution), shared by the authors | Released here under CC BY 4.0 by the authors | Foster et al. (2021) *Curr. Biol.*, [10.1016/j.cub.2021.06.038](https://doi.org/10.1016/j.cub.2021.06.038) |
 | `zebra_group_escape/` | Bearings, positions, callout postures, two drone video frames and mosaic crop for flights 066, 074, 083 and 088, collected by Blair R. Costelloe and the HerdHover project at Mpala Conservancy, Kenya, and released here for the first time with permission. observation088's trajectories and orthomosaic are also published in Koger et al. (2023) data, [10.17617/3.emrzgh](https://doi.org/10.17617/3.emrzgh) (CC0 1.0). | CC BY 4.0 (this repository) | This repository, Blair R. Costelloe and the HerdHover project; Koger et al. (2023) *J. Anim. Ecol.*, [10.1111/1365-2656.13904](https://doi.org/10.1111/1365-2656.13904), for observation088 |
 | `bat_homing/*.xls` | Goldshtein et al. (2024) data, [10.17632/fr48bmnhxj.1](https://doi.org/10.17632/fr48bmnhxj.1) | CC BY 4.0 | Goldshtein et al. (2024) *Science*, [10.1126/science.adn6269](https://doi.org/10.1126/science.adn6269) |
+| `bat_homing/bat_homing_steps.csv` | Calculated from the tracks of Goldshtein et al. (2024) and, for the direction to the lake, the OpenStreetMap outline below | CC BY 4.0 (tracks), ODbL 1.0 (outline) | Goldshtein et al. (2024), as above; © OpenStreetMap contributors |
 | `bat_homing/agamon_hula_lake_outline.geojson` | Outline of the lake in [OpenStreetMap](https://www.openstreetmap.org/copyright) | ODbL 1.0 | © OpenStreetMap contributors, <https://www.openstreetmap.org/copyright> |
 | `periwinkle_rotation/` | Bambi's `periwinkles` dataset ([figshare file 34446077](https://ndownloader.figshare.com/files/34446077)), transcribed from Fisher (1993) Appendix B.20 | Published data table, redistributed as in Bambi | Fisher (1993) *Statistical Analysis of Circular Data*, Cambridge University Press; data supplied by A. Underwood and G. Chapman |
 | `bear_activity/` | `data_output/occasions_cbind_Ursus_americanus_seasons.csv` in [FabiolaIannarilli/HMs_Activity](https://github.com/FabiolaIannarilli/HMs_Activity) at commit `1757b82`; archived with the paper's data at [10.13020/w1x9-3650](https://doi.org/10.13020/w1x9-3650) | CC BY 4.0 | Iannarilli et al. (2025) *J. Anim. Ecol.* 94:182, [10.1111/1365-2656.14213](https://doi.org/10.1111/1365-2656.14213) |
