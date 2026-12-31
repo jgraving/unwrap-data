@@ -48,6 +48,12 @@ experiment. Each file is one locust's full trajectory.
   also encoded in the filename).
 - The original `.h5` files are >100 MB each (git limit); these per-animal
   parquets are the same data in a form that git can carry.
+- `locust_decision_steps.csv` is calculated from these files, for the MATLAB
+  version of the example: the 2,383 steps of 0.36 m that the Python example
+  fits, from the 51 locusts with recordings long enough for a step.
+  `individual` numbers the locusts, and `heading` is the direction of the step
+  in radians, rounded to four decimals, with 0 along the forward direction and
+  the two virtual groups at about -π/2 and π/2.
 
 Downstream preprocessing (rediscretization to fixed step length, direction
 annotation) is in the `unwrap` repo and in
