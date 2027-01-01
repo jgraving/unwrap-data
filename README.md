@@ -231,6 +231,40 @@ Leave-one-individual-out scores of earlier models were in `loio/` until December
 2026. They stay in the history of this repository, at commit `60e61c7`. The scores
 in use are in [`jgraving/unwrap-fits`](https://github.com/jgraving/unwrap-fits).
 
+## Checking that the data are original
+
+Two scripts in `tools/` check the data. Neither changes a data file.
+
+**Are these the data that the original authors published?**
+`tools/check_originals.py` downloads the originals from their publishers and
+compares them with the files here. Run it yourself from a fresh clone, with
+[uv](https://docs.astral.sh/uv/):
+
+```bash
+git clone --depth 1 https://github.com/jgraving/unwrap-data
+cd unwrap-data
+uv run tools/check_originals.py          # beetles, bears, periwinkles, some locusts (40 MB)
+uv run tools/check_originals.py --large  # all locusts (68 GB)
+uv run tools/check_originals.py --bats "Data and codes.zip"
+```
+
+For the bats, first download the zip file from
+[Mendeley Data](https://data.mendeley.com/datasets/fr48bmnhxj/1), which does not
+let scripts do it. Every data file gets a result, including the files that differ
+for a known reason or that have no public original to compare with. Those are most
+of the zebra files, which are published here for the first time,
+`locust_decision/XY_raw_8cm__20240127_1735.parquet` and the lake outline.
+
+**Have the files changed since the list was made?**
+`SHA256SUMS` holds the SHA-256 checksum of every data file. Compare them with
+`sha256sum -c --quiet SHA256SUMS`, which prints nothing if all files match. Every pull request is
+checked too: it fails if it changes, moves or deletes a data file, even if it
+also updates the list. After adding files, run `python tools/checksums.py write`.
+
+The list shows only that the files are the same as when it was made, and anyone
+who can write to this repository can also change the list. To rule that out,
+compare its own checksum (`sha256sum SHA256SUMS`) with a copy kept somewhere else.
+
 ## Sources and attribution
 
 The data in this repository are licensed under

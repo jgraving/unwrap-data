@@ -1,0 +1,30 @@
+name: Data unchanged
+
+# Fails when a pull request changes, moves or deletes a data file that is
+# already in the repository, even if it also updates SHA256SUMS. Adding new
+# files is allowed, as long as SHA256SUMS lists them.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  data-unchanged:
+    name: Data unchanged
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Compare the data files with SHA256SUMS and the previous commit
+        run: |
+          # The script comes from the commit before the change, so that a pull
+          # request cannot weaken the check that is applied to it.
+          script="$RUNNER_TEMP/checksums.py"
+          git show HEAD^1:tools/checksums.py > "$script" || cp tools/checksums.py "$script"
+          python3 "$script" check --base HEAD^1
